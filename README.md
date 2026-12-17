@@ -70,10 +70,14 @@ Planned one by one, the errands become three separate round trips, about 110 min
 Geochron proposes one route group and puts the podcast inside it:
 
 ```
-12:10  leave home ─ 20 min ─ 12:30 print shop (15) ─ 15 min ─ 13:00 terminal (10) ─ 10 min ─ 13:20 grocery (15) ─ 15 min ─ 13:50 home
-       podcast in the car: ears are free while eyes, space and hands drive
-14:00  call the client (locked in time)
-14:40  plan the Barcelona trip at the desk (not during the call: both need words)
+12:10  leave home
+12:30  print shop, 15 min          after a 20 min drive
+13:00  parcel terminal, 10 min     after a 15 min drive
+13:20  grocery, 15 min             after a 10 min drive
+13:50  home                        after a 15 min drive
+       the podcast plays in the car: ears are free while eyes, space and hands drive
+14:00  call the client, locked in time
+14:40  plan the Barcelona trip at the desk, not during the call: both need words
 ```
 
 Sixty minutes on the road instead of 110. The parcel was due by Friday: pulling it into Tuesday's route saves a trip later in the week.
