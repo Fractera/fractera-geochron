@@ -1,37 +1,49 @@
-# Geochron
+# Geochron: spatio-temporal planning and task grouping by Wickens' multiple resource theory
 
-![Geochron: a map, a compass, an hourglass, a flip calendar and a tool box with a phone and a tablet; a glowing sailing ship behind them](docs/readme/geochron-hero.png)
+**Geochron groups your matters, the people you depend on and your tools into the fewest trips and the most parallel time, and shows
+the day as one Marey thread you can regroup by hand.** It counts travel between places, checks by Wickens' multiple resource theory
+what can run at the same time, and warns about a conflict before it happens.
 
-**Time, places and people in one plan.** A calendar that knows you can't teleport.
+<p align="center">
+  <img src="https://img.shields.io/badge/Spatio--temporal_planning-1F6FEB?style=for-the-badge" alt="Spatio-temporal planning">
+  <img src="https://img.shields.io/badge/Task_grouping-0E9F6E?style=for-the-badge" alt="Task grouping">
+  <img src="https://img.shields.io/badge/Wickens_MRT-7C3AED?style=for-the-badge" alt="Wickens' multiple resource theory">
+  <img src="https://img.shields.io/badge/Marey_thread-D97706?style=for-the-badge" alt="Marey thread">
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/License-MIT-FACC15?style=for-the-badge" alt="MIT license">
+</p>
 
-Geochron plans a person's day on three axes: time, place and the person's own resources. It counts the travel between places and the
-windows of the people involved, checks by Wickens' multiple resource theory which activities can run at the same time, and shows a
-conflict before it happens, together with a correction. Code does the math; a language model only turns words into a strict plan.
+<p align="center">
+  <a href="https://fractera.ai"><img src="docs/readme/snippet-en.png" alt="Time, places and people in one plan: a calendar that knows you can't teleport" width="100%"></a>
+</p>
 
-> **Status.** Concept and passport, published on 2026-12-17. Version 1 is not built yet, and Geochron has no doors to call. This
-> repository is the native element's starter, born from `fractera-native-item-starter` v0.1.107; its development is led step by step
-> by its person.
+<p align="center">
+  <a href="https://fractera.ai"><b>Get Fractera free</b></a> ·
+  <a href="https://github.com/Fractera/web4-node-starter-kit"><b>Main repository</b></a> ·
+  <a href="#questions-and-answers"><b>Questions and answers</b></a>
+</p>
 
-## Where it lives
+> **Status.** Concept and passport, published on 2026-12-17. Version 1 is not built yet, and Geochron has no doors to call. Its
+> development is led step by step by its person; this page describes what it is being built to do.
 
-Geochron is a native element of every [Fractera](https://fractera.ai) node, pre-installed like sign-in, the data stores, the deep
-memory and the marketplace client. On a node a person's matters live in the projects of the custom elements: a home, a car, a blog, a
-business. Each project knows only its own matters, so nobody sees the person's day as a whole. Geochron does.
+## What it does
 
-| | |
-|---|---|
-| Registry id | `geochron` (`provides: geochron`: the core and the projects find it by that, never by its id) |
-| Kind | native, part of the project, on the node's own Claude subscription |
-| Outside network | none (`network.a2a: false`): the plan of a person's day is not work for outside agents |
-| Power | on by default; computes only when a project asks, may sleep between calls and wakes on a call |
-| Memory | about 115 to 150 MB awake |
-| Its data | its own space in the node's data element: places, the travel matrix, resource profiles, plans |
+- Groups matters four ways: one visit to a place, one route through several places, activities that share time without getting in
+  each other's way, and tasks of one channel back to back.
+- Checks every pair of activities by Wickens' multiple resource theory: what each asks of your eyes, ears, words, hands, voice and
+  attention.
+- Counts travel between places and the windows of the people and tools a matter needs: a craftsman's hours, a courier's route, a
+  terminal's opening time.
+- Draws the day as a Marey thread: one line of your body through places in time, with the threads of the people you meet.
+- Proposes a plan from its own calculations. You decide: drag a matter into a group or out of it, pull one in from another day, lock
+  what must stay alone.
+- Gives each project back only the corrections for its own matters.
 
 ## Why a calendar is not enough
 
 A locksmith works at your home from 15:00 to 16:00, and the film starts at 16:00 across town. A calendar stores both as half-open
-intervals, [15:00, 16:00) and [16:00, 18:00); they do not overlap, so it accepts both. The body cannot do it: the trip takes 55
-minutes on a Tuesday at four, plus a ten-minute buffer. The rule Geochron checks for every two consecutive places is
+intervals, [15:00, 16:00) and [16:00, 18:00); they do not overlap, so it accepts both. The trip takes 55 minutes on a Tuesday at four,
+plus a ten-minute buffer. Geochron checks every two consecutive places with
 
 ```
 end(A) + travel(place A → place B, at that time) + buffer  ≤  start(B)
@@ -40,111 +52,184 @@ end(A) + travel(place A → place B, at that time) + buffer  ≤  start(B)
 and here it fails by 65 minutes. Geochron sees it before Tuesday and offers what to move: a showing you can make, or the locksmith in
 the morning.
 
-## The three axes
+## A day before and after grouping
 
-### Time
+Tuesday holds six matters from four projects:
 
-Windows (not earlier than, not later than), durations and order: what must come after what. Underneath are Allen's interval algebra
-(13 relations between two intervals) and a simple temporal network, a graph of time points with constraints `Y − X ≤ δ` whose
-consistency is checked by searching for negative cycles in polynomial time.
+| Matter | Project | Window | Where | Takes |
+|---|---|---|---|---|
+| Order booklets | Business | the print shop's hours, 10:00 to 19:00 | print shop | 15 min, you present |
+| Pick up a parcel | Shopping | until Friday, 10:00 to 20:00 | parcel terminal | 10 min, you present |
+| Buy bread, milk and sour cream | Home | any time today | grocery | 15 min, you present |
+| Call a client | Business | 14:00 sharp | anywhere quiet | 30 min, ears, voice and attention |
+| Plan the Barcelona trip | Life | this week | a desk | 1 hour, eyes, words and attention |
+| A podcast you saved | Life | any time | anywhere | 1 hour, ears and words |
 
-### Place
+Planned one by one, the errands become three separate round trips, about 110 minutes on the road.
 
-The person's places, each with a short code (home `DOM`, office `OFC`), and a travel matrix between them. The day is drawn as a Marey
-thread, after Étienne-Jules Marey's train charts of the 1880s: one line of the body through lanes of places in time. A slanted segment
-is a trip, labelled with its travel time and its slack («45 min · +15»); a deficit is red («−35 min»). A stay cluster folds the
-matters of one place into one interval, for example the office from 13:00 to 16:00 with three matters and a podcast. A matter can be
-split across places (part 1/2 in one district, part 2/2 at home), and repeating matters carry their own mark.
+Geochron proposes one route group and puts the podcast inside it:
 
-### Resources
+```
+12:10  leave home ─ 20 min ─ 12:30 print shop (15) ─ 15 min ─ 13:00 terminal (10) ─ 10 min ─ 13:20 grocery (15) ─ 15 min ─ 13:50 home
+       podcast in the car: ears are free while eyes, space and hands drive
+14:00  call the client (locked in time)
+14:40  plan the Barcelona trip at the desk (not during the call: both need words)
+```
 
-Wickens' multiple resource theory says two tasks interfere less when they draw on different resources: perception (eyes or ears),
-code (words or space) and response (hands or voice), plus attention, the body and its place. Its computational model adds the demand
-of each task to a penalty for every dimension they share. So training and a podcast fit together, training and a call do not, and a
-call and writing a letter do not either, because both are words.
+Sixty minutes on the road instead of 110. The parcel was due by Friday: pulling it into Tuesday's route saves a trip later in the week.
+This is a proposal. If you would rather fetch the parcel on Friday, drag it out of the group and the route is recomputed without it.
 
-Every activity also has a presence kind:
+## Groups
 
-| Kind | Meaning | Example |
+A group is a set of activities Geochron proposes to do together. There are four kinds, and they nest: a stay at home can hold a
+parallel bundle.
+
+| Kind | What joins | Example | Built from |
+|---|---|---|---|
+| Stay | activities at one place whose windows can share one visit | the office from 13:00 to 16:00: a meeting, a coffee delivery, copying documents | one place (or a radius) and overlapping windows |
+| Route | activities at different places joined into one trip | print shop, terminal, grocery | windows, opening hours, the travel matrix |
+| Parallel | activities that share time without sharing channels | a craftsman repairing at home, your call, a render running | resource profiles whose interference stays under the limit |
+| Series | tasks of one channel back to back | three calls in one half hour | the channel, to save switching |
+
+An activity never joins a group when its window cannot meet the others, when its resource profile clashes, or when it is locked.
+
+## The Marey thread
+
+Étienne-Jules Marey drew the trains between Paris and Lyon as lines on a grid of time and stations: a slanted line is a train
+moving, a crossing is two trains meeting. Geochron draws you the same way. Places are lanes (home `DOM`, office `OFC`, a district
+`SZAO`), time runs across, and your day is one thread:
+
+- a stay is the thread lying in a lane; a group there is a framed knot, for example "OFC 13:00–16:00 · ×3 + 🎧1";
+- a trip is a slanted segment labelled with travel and slack, "45 min · +15", and a deficit is red, "−35 min";
+- the people and tools a matter needs have their own threads: the craftsman's thread crosses yours at home on Thursday at 13:00, and
+  that crossing is the meeting;
+- four views: naive (each matter alone, a web of trips), clusters (Geochron's proposal), by matters and by zones;
+- a counter of conflicts, and the choice of a window where a trip does not fit (16:15, 16:40 or 17:00).
+
+The thread is where grouping becomes visible: fewer slanted segments mean fewer trips, and more stacked activities in a lane mean more
+done in parallel. It is also where you regroup by hand.
+
+## Wickens' multiple resource theory, with examples
+
+Christopher Wickens' theory says two tasks get in each other's way when they ask for the same kind of resource. It separates four
+dimensions: stages (perceiving and thinking versus responding), codes (words versus space), modalities (eyes versus ears) and, for the
+eyes, focal versus ambient vision. Its computational model adds the demand of each task to a penalty for every dimension the two
+share. Geochron keeps a resource profile for each activity:
+
+| Activity | Eyes | Ears | Words | Space | Hands | Voice | Body and place |
+|---|---|---|---|---|---|---|---|
+| Driving | high | | | high | high | | in the car |
+| Podcast | | medium | medium | | | | anywhere |
+| Phone call | | high | high | | | high | anywhere quiet |
+| Gym training | low | | | medium | high | | the gym |
+| Writing a letter | high | | high | | medium | | a desk |
+| Waiting at home for a delivery (Hold) | | low | | | | | home |
+| A render or an upload (Auto) | | | | | | | none |
+
+And it judges pairs by them:
+
+| Pair | Verdict | Why |
 |---|---|---|
-| Anchor | presence is required | a meeting with Ivan at the office, 13:00 to 15:00 |
-| Hold | be at the place, other things can run meanwhile | a delivery between 13:30 and 15:30 |
-| Auto | runs without the person | a render from 12:30 to 17:00 |
-| Compatible | can run in parallel | a podcast, ears only |
-| Remote | somewhere else, needs a trip | picking up an order at a terminal |
+| driving and a podcast | together | ears and words are free while eyes, space and hands drive |
+| driving and a phone call | apart | even hands-free, a conversation takes the attention the road needs |
+| training and a podcast | together | the body and space are busy, the ears are free |
+| training and a call | apart | voice and breath, and attention |
+| writing and a podcast | apart | both are words |
+| writing and instrumental music | together | music without words asks nothing of the verbal code |
+| a call and waiting for a delivery | together | Hold only asks you to be at home |
+| anything and a render | together | Auto asks nothing of you |
 
-Other people enter the plan the same way: a craftsman, a courier or a client brings their own window, like a tool with working hours.
+Each profile is a dictionary entry calibrated to you. Say that you take calls while walking but never while cooking, and the entries
+change for every project at once. A known activity never costs a model again.
 
-## Where a model works, and where it never does
+## Questions and answers
 
-Language models are unreliable at strict temporal logic and at keeping intervals transitively consistent. Geochron is built the
-neuro-symbolic way. A model turns chaotic text (a message, a receipt, a letter) into strict JSON, above all the resource profile of an
-activity: which channels it takes and how heavily. Each profile is kept as a dictionary entry and calibrated to the person by their own
-corrections, so a known activity costs no model the next time. Placement, travel, the compatibility of resources and every conflict are
-computed by deterministic code.
+**What does a project pass to Geochron?** The shape of each activity, never its content: what it is in words, its window and duration,
+its place, how you must be present (Anchor, Hold, Auto, Compatible or Remote), what it comes after, the people and tools it needs with
+their own windows, who set its time (you, an agent or a trigger) and its locks.
+
+**What does Geochron do with it?** It gives each activity a resource profile, builds the groups (stays, routes, parallel bundles,
+series), lays them on your Marey thread next to the threads of the people involved, scores the plan by travel, waiting, interference
+and lateness, and proposes the best variant. A model only turns words into strict JSON; everything else is computed by code. The plan
+is an assumption from its own calculations, never a decision made for you.
+
+**How do I see the result?** On the Marey view: lanes of places, time across, your thread, the groups framed, travel and slack on every
+trip, conflicts in red with their count. A short card of the day comes to Telegram with a button to the view ("Tuesday: 3 groups, 60
+minutes on the road instead of 110, 1 conflict"). Each matter tells its own part in its own card, for example "on the way: two more
+matters".
+
+**How do I correct it?** In the view, or in words in Telegram, where a model turns the words into the same operation and code applies
+it:
+
+| You want to | In the view | In words |
+|---|---|---|
+| move a matter | drag the block | "move the print shop to 11:00" |
+| add a matter to a group | drag it into the frame | "pick up the parcel on the way" |
+| take a matter out of a group | drag it out of the frame | "the pharmacy separately" |
+| pull a matter from another day | open that day and drag it here | "the parcel from Friday to today" |
+| lock a matter | tap the lock: in time, in place, to its day, or alone | "nothing around the doctor's visit" |
+| pick a window | tap 16:15, 16:40 or 17:00 | "16:40" |
+
+Every manual change is your decision. Geochron keeps it as a hard rule, replans the rest around it and shows what the change cost or
+saved. The drag-and-drop modeling tool comes with a later version; the operations and their rules are fixed now, so the projects can
+rely on them.
+
+**What are groups made of?** Activities whose windows can meet: at one place (a stay), on one trip (a route), with resource profiles
+that let them share time (a parallel bundle), or on one channel (a series). Nothing locked joins a group.
+
+**How do I take a matter out of a group?** Drag it out or say so. It gets its own slot, and the group is recomputed without it.
+
+**How do I add a matter to a group?** Drag it in or say so. Geochron checks the windows, the travel and the resources; when the matter
+cannot fit, it says why and offers the nearest fit.
+
+**Can I add a matter from another day?** Yes. Pull it from another day or week into this period as long as its own limits allow it:
+a parcel due by Friday can come to Tuesday, a delivery booked for Saturday cannot. When a limit stops it, Geochron names the limit.
+
+**How do I keep a matter out of every group?** Lock it: in time, in place, to its day, or alone. A matter locked alone gets nothing in
+parallel and no errands around it, for a doctor's visit, an exam or a difficult conversation. Locks come from you, or from the project
+that marks an activity exclusive.
+
+**How does the result get back to the projects?** Each project receives corrections for its own matters only: the new time and place,
+how to be present, the group it joined (its own members by name, other projects' as a count) and when to leave. Your manual changes
+are applied as they are. Geochron's own changes are applied inside the window when an agent or a trigger set the time; when you set the
+time, the matter brings them to you as a proposal. A correction for an event that has already happened is ignored, and Geochron
+replans.
 
 ## The standard between the projects and Geochron
 
-The projects hold every matter, its clock and its hands (the native elements that reach the world: mail, messengers, couriers).
-Geochron is an advisor without hands.
-
-1. **What a project sends.** The shape of an event, never its content: what the activity is in words (the project may hint at its
-   resources; Geochron decides the profile by one dictionary for all elements), its window, its duration, its place, its presence kind,
-   what it comes after, and who set its time: the person, an agent or a trigger.
-2. **What Geochron returns,** to that project only:
-   - a correction `{ time, place, presence kind }`. When an agent or a trigger set the time, the project applies it inside the window
-     by itself. When the person set the time, it becomes a proposal from the matter, and the person decides;
-   - a proposal: another window, a split into parts, one trip for several matters, a hand instead of presence.
-3. **Two calls,** arriving with version 1: `check`, a what-if that holds the window tentatively while a letter is out, and `place`,
-   after the other side confirmed.
-4. **Its rights.** Geochron never activates an event, never creates a matter or a branch, never reads a letter or a matter's talk,
-   never speaks to the person about a matter and never calls a hand. It creates only objects of the day: travel, slack, a stay cluster,
-   a leave-by time, which it hands to the matter as part of a correction. The person hears about a correction from the matter itself.
-5. **Never on the path of «now».** An urgent event goes straight from a hand to its project and the person: through the project's event
-   door, a time earlier than the next minute starts at once, a later one goes to the project's clock. Geochron learns of it afterwards and
-   rearranges the rest of the day.
-6. **Optional by design.** When Geochron is off, every project works as before.
-
-## A worked example: two craftsmen
-
-1. The matter «repair the drawer» starts with a step that asks two craftsmen for quotes. The step is a typed call of a hand:
-   `{ hand: mail, input: the letter and two addresses, expects: price, date and duration, reply to: this element, matter and step,
-   deadline: three days }`.
-2. The mail element sends both letters. It matches each reply to its letter by the mail headers, in code; a small model fills the
-   expected JSON from the reply.
-3. The replies come back through the project's event door. The matter waits for both in code and sends the person a short card for
-   each, with no model; the model wakes once, when both replies are in or the deadline has passed, to compare them.
-4. A letter to a craftsman, declining one and inviting the other, goes only through the hand and only after the person's yes.
-5. The chosen craftsman proposes Thursday, 13:00 to 16:00, at home. The project asks Geochron to `check`: Thursday is weighed across
-   every element, and the window is held while the reply goes out. After the craftsman confirms, `place`. The duration comes from his
-   reply, and the repair event links back to that letter.
+The projects of a node's custom elements hold every matter, its clock and its hands: the native elements that reach the world, such as
+mail, messengers and couriers. Geochron is an advisor without hands. It never activates an event, never creates a matter or a branch,
+never reads a letter or a matter's talk, never calls a hand, and speaks to you about the day as a whole, never about a matter. It
+creates only objects of the day: trips, slack, groups and leave-by times. Urgent events never wait for it: a hand delivers them
+straight to the project and to you, and Geochron rearranges the rest of the day afterwards. When it is off, every project works as
+before. Two calls arrive with version 1: `check`, a what-if that holds a window while a letter is out, and `place`, after the other side
+confirms.
 
 ## Roadmap
 
-The product quiz holds the versions as a draft; its first step starts on the person's word.
+1. **The thread and the conflicts of one day,** by code: every conflict of time, travel and resources found, a day with none shows
+   none.
+2. **Groups and proposals:** stays, routes, parallel bundles and series, scored and proposed; a time you set comes back only as a
+   proposal.
+3. **Manual modeling:** move, add to a group, take out of a group, pull from another period, lock, pick a window; each change kept as
+   your decision.
+4. **The projects' doors:** `check` and `place`, with the projects' side of the standard in Fractera's core.
 
-1. **Conflicts of one day.** Given a day of activities with windows, durations, places, presence kinds and resource profiles, and a
-   travel matrix, find every conflict of time, travel and resources, and draw the Marey thread with slack and deficit on every move, by
-   code. A day with no conflict shows none.
-2. **Corrections and proposals.** For a conflicting activity, at least one correction removes the conflict; a time the person set comes
-   back only as a proposal.
-3. **The projects' doors.** `check` and `place`, together with the projects' side of the standard in Fractera's core.
-
-Not now: live traffic and transit timetables, real-time event streams, and heavy solvers or spatial databases before one person's day
+Not now: live traffic and transit timetables, real-time event streams, heavy solvers and spatial databases before one person's day
 needs them.
 
-## The landing page
+## Part of Fractera
 
-The first screen in Russian and English, its texts, line limits and design tokens: [docs/first-screen.md](docs/first-screen.md).
+Geochron is a native element of every [Fractera](https://fractera.ai) node, pre-installed like sign-in, the data stores, the deep
+memory and the marketplace client (registry id `geochron`). It runs on the node's own Claude subscription, computes only when a
+project asks, may sleep between calls and keeps its own data (places, the travel matrix, resource profiles, plans and your decisions)
+in its own space of the node's data element. It does not work for outside agents. The core and the other elements are in the
+[main repository](https://github.com/Fractera/web4-node-starter-kit); the first screen of its landing page, in Russian and English, is
+in [docs/first-screen.md](docs/first-screen.md).
 
-![The first screen of Geochron's landing page, in English](docs/readme/first-screen-en-1440.png)
-
-The link preview (1200×630): [English](docs/readme/snippet-en.png) · [Russian](docs/readme/snippet-ru.png).
-
-## For the element's agent
-
-`CLAUDE.md` is the agent's instruction; its section 11 says what this element is. The work records live in `development-docs/`, the
-product quiz in `development-docs/product/quiz.json`, the passport in `OWN-SERVICE-PROPS/`.
+<p align="center">
+  <a href="https://github.com/Fractera/fractera-geochron"><img src="docs/readme/git-star.gif" alt="Star the project on GitHub" width="400"></a>
+</p>
 
 ## License
 

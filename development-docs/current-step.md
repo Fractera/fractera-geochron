@@ -13,6 +13,10 @@ waits for your person's word.
 
 His words verbatim are kept in `study/`, outside git: this repository is public.
 
+- 2026-12-17 — Grouping is the main job (matters, people and tools into the fewest trips and the most parallel time, by Wickens);
+  the Marey thread is the axis it is seen and regrouped on; the plan is a proposal, the person may pull matters from another day into
+  one group and lock what must stay alone. The ten questions of the design are answered in the README and in section 11.
+
 - 2026-12-17 — Named «Геохрон»: «Proactivity» stays the property of the whole system; the resource axis by Wickens' multiple resource
   theory is this element's own.
 - 2026-12-17 — A native element pre-installed in every Fractera project, like sign-in and the data stores.

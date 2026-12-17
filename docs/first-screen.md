@@ -2,7 +2,7 @@
 
 The reference for the element's agent when it builds its own public page. Agreed with the person on 2026-12-17 (core step 985).
 The look is the standard of the Fractera landings, taken from https://projects.fractera.ai: the same fonts, colours, buttons and the
-example card. The picture on the right is `readme/geochron-hero.png` (a transparent PNG, it sits on the dark page with no seam).
+example card. The picture on the right is `assets/geochron-hero.png` (a transparent PNG, it sits on the dark page with no seam).
 
 Screens: `readme/first-screen-ru-1440.png`, `readme/first-screen-en-1440.png`, `readme/first-screen-ru-390.png`,
 `readme/first-screen-en-390.png`. The link picture (1200×630) is the same screen: `readme/snippet-ru.png`, `readme/snippet-en.png`.

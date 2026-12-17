@@ -1,6 +1,6 @@
 {
   "vision": {
-    "text": "The node’s planner of a person’s day on three axes — time, place and the person’s own resources (Wickens’ multiple resource theory). It takes the shape of the events of every element’s projects, finds conflicts before they happen — time, travel, resources — shows the day as one Marey thread the person can watch and correct by hand, and gives the projects back only corrections and proposals; the projects stay the truth of every matter and its clock, and work without it.",
+    "text": "The node’s planner of a person’s day. Its main job is grouping: the matters of every element’s projects, the people they depend on and the tools, into the fewest trips and the most parallel time — by time, place and Wickens’ multiple resource theory. It shows the day as one Marey thread with the threads of the people involved, proposes from its own calculations, lets the person regroup by hand (even pulling a matter from another day, locking what must stay alone) and gives each project back only the corrections for its own matters; the projects stay the truth of every matter and its clock, and work without it.",
     "status": "draft"
   },
   "actors": [
@@ -13,6 +13,11 @@
       "id": "A-02",
       "name": "A project of a custom element",
       "text": "Holds its matters, events and activities and their clocks; sends this element the shape of an event and applies the corrections it gets back — by itself inside the window when an agent or a trigger set the time, as a proposal to the person when the person set it."
+    },
+    {
+      "id": "A-03",
+      "name": "People and tools a matter needs",
+      "text": "A craftsman, a courier, a terminal, an element’s executor: each brings its own window and has its own thread; a meeting is where two threads cross."
     }
   ],
   "modules": [],
@@ -36,6 +41,16 @@
       "id": "Q-04",
       "text": "Where does the person see the plan of a day — this element’s part of its Telegram Mini App, a page of its own, or both?",
       "about": []
+    },
+    {
+      "id": "Q-05",
+      "text": "How large is the planning period by default — a day, a week — and how far back and ahead may the person pull a matter by hand?",
+      "about": []
+    },
+    {
+      "id": "Q-06",
+      "text": "How is the score of a plan weighted — travel, waiting, interference, switching, lateness — and does the person tune the weights?",
+      "about": []
     }
   ],
   "notNow": [
@@ -55,25 +70,33 @@
   "stages": [
     {
       "n": 1,
-      "name": "Conflicts of one day",
-      "works": "Given a day of activities — windows, durations, places, presence kinds and their resource profiles — and a travel matrix, it finds every conflict of time, travel and resources and draws the Marey thread with slack and deficit on every move, by code, no model.",
-      "ready": "Every conflict of a sample day (time, travel, resources) is found by code and the day is drawn as a Marey thread; a day with no conflict shows none (negative control).",
+      "name": "The thread and the conflicts of one day",
+      "works": "Given a day of activities (windows, durations, places, presence kinds, resource profiles, the people and tools they need) and a travel matrix, it draws the Marey thread with slack and deficit on every trip and finds every conflict of time, travel and resources, by code, no model.",
+      "ready": "Every conflict of a sample day is found by code and drawn on the thread; a day with no conflict shows none (negative control).",
       "items": [],
       "status": "draft"
     },
     {
       "n": 2,
-      "name": "Corrections and proposals",
-      "works": "For a conflicting activity it computes a correction (time, place, presence kind) or a proposal (another window, a split, one trip, a hand instead of presence), never moving a time the person set by itself.",
-      "ready": "For a conflicting activity at least one correction removes the conflict; a time the person set comes back only as a proposal (negative control: it is never moved by itself).",
+      "name": "Groups and proposals",
+      "works": "It builds stays, routes, parallel bundles and series, scores them by travel, waiting, interference, switching and lateness, and proposes the best plan and its variants; a time the person set comes back only as a proposal.",
+      "ready": "For a sample day with scattered errands the proposal joins them into fewer trips and more parallel time than the naive plan, and a locked activity is never grouped (negative control).",
       "items": [],
       "status": "draft"
     },
     {
       "n": 3,
+      "name": "Manual modeling",
+      "works": "The person moves a matter, adds it to a group, takes it out, pulls one in from another day, locks one (in time, in place, to its day, alone) and picks a window — in the view or in words; each change is kept as their decision and the rest is replanned around it.",
+      "ready": "Each operation changes the plan as said and survives a recomputation; pulling a matter past its own limit is refused with the limit named (negative control).",
+      "items": [],
+      "status": "draft"
+    },
+    {
+      "n": 4,
       "name": "The projects’ doors",
-      "works": "With the core’s step 984 the projects send shapes through «check» (what-if, a tentative hold) and «place», and take the corrections back through their own door.",
-      "ready": "A project of a custom element asks «check», gets the conflict and its correction, applies it inside the window; with this element off the project works as before (negative control).",
+      "works": "With the core’s step 984 the projects send shapes through «check» and «place» and take back corrections for their own matters only.",
+      "ready": "A project of a custom element asks «check», gets the group and the correction and applies it inside the window; with this element off the project works as before (negative control).",
       "items": [],
       "status": "draft"
     }
@@ -103,6 +126,11 @@
       "date": "2026-12-17",
       "said": "(kept in study/)",
       "gist": "A native element pre-installed in every Fractera project, like sign-in and the data stores."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(kept in study/)",
+      "gist": "Grouping is the main job: matters, people and tools into the fewest trips and the most parallel time, by Wickens; the Marey thread is the axis it is seen and regrouped on; the plan is a proposal from its own calculations, the person may pull matters even from another day into one group and lock what must stay alone."
     }
   ]
 }
