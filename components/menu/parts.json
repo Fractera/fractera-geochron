@@ -1,0 +1,29 @@
+{
+  "_": "Cards of the reusable parts of this folder (node step 725-5). One card per part; the map is lib/parts/PARTS.json.",
+  "parts": [
+    {
+      "id": "top-menu",
+      "kind": "composite",
+      "path": "components/menu/top/top-menu.server.tsx",
+      "export": "TopMenu",
+      "what": {
+        "en": "The project's header for a layer of pages: the brand, the menu groups and the account, from the element's shell data. Drawn by the protected layer and the guest branch; a native element's public page has none (core step 925).",
+        "ru": "Шапка проекта для слоя страниц: бренд, группы меню и кабинет из данных оболочки элемента. Её рисуют защищённый слой и гостевая ветка; у публичной страницы нативного элемента шапки нет (шаг ядра 925)."
+      },
+      "how": "<TopMenu lang={lang} /> in a layer's layout.",
+      "words": { "en": ["header", "top menu", "layer header"], "ru": ["шапка", "верхнее меню", "шапка слоя"] }
+    },
+    {
+      "id": "footer-menu",
+      "kind": "composite",
+      "path": "components/menu/footer/footer-menu.server.tsx",
+      "export": "FooterMenu",
+      "what": {
+        "en": "The project's footer for a layer of pages; `bare` leaves only the Fractera mark — the public face of a native element (core step 925).",
+        "ru": "Подвал проекта для слоя страниц; `bare` оставляет только знак Fractera — лицо нативного элемента (шаг ядра 925)."
+      },
+      "how": "<FooterMenu lang={lang} /> — the full footer; <FooterMenu lang={lang} bare /> — the mark alone.",
+      "words": { "en": ["footer", "bottom bar", "Fractera mark"], "ru": ["подвал", "нижняя строка", "знак Fractera"] }
+    }
+  ]
+}

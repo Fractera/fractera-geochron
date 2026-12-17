@@ -1,0 +1,108 @@
+{
+  "vision": {
+    "text": "The node’s planner of a person’s day on three axes — time, place and the person’s own resources (Wickens’ multiple resource theory). It takes the shape of the events of every element’s projects, finds conflicts before they happen — time, travel, resources — shows the day as one Marey thread the person can watch and correct by hand, and gives the projects back only corrections and proposals; the projects stay the truth of every matter and its clock, and work without it.",
+    "status": "draft"
+  },
+  "actors": [
+    {
+      "id": "A-01",
+      "name": "The person",
+      "text": "Lives through the matters of many elements; sees the plan of a day, its conflicts, slack and deficit, and corrects it by hand."
+    },
+    {
+      "id": "A-02",
+      "name": "A project of a custom element",
+      "text": "Holds its matters, events and activities and their clocks; sends this element the shape of an event and applies the corrections it gets back — by itself inside the window when an agent or a trigger set the time, as a proposal to the person when the person set it."
+    }
+  ],
+  "modules": [],
+  "openQuestions": [
+    {
+      "id": "Q-01",
+      "text": "Where do the person’s places and their coordinates come from — named by the person, taken from the matters (the projects already keep an event’s place), or from the phone?",
+      "about": []
+    },
+    {
+      "id": "Q-02",
+      "text": "Which travel-time source in version 2: a self-hosted router (OSRM, Valhalla) or a commercial API — and who pays it?",
+      "about": []
+    },
+    {
+      "id": "Q-03",
+      "text": "How is the dictionary of resource profiles seeded (which activities, which loads by Wickens’ dimensions), and how does the person correct it — so that a known activity never costs a model again?",
+      "about": []
+    },
+    {
+      "id": "Q-04",
+      "text": "Where does the person see the plan of a day — this element’s part of its Telegram Mini App, a page of its own, or both?",
+      "about": []
+    }
+  ],
+  "notNow": [
+    {
+      "id": "N-01",
+      "text": "Live traffic and public transport timetables."
+    },
+    {
+      "id": "N-02",
+      "text": "Real-time event streams (CEP): an urgent event goes from a hand straight to its project; this element only rearranges the day afterwards."
+    },
+    {
+      "id": "N-03",
+      "text": "Heavy solvers and spatial databases (H3, PostGIS, CP-SAT) before a day of one person needs them."
+    }
+  ],
+  "stages": [
+    {
+      "n": 1,
+      "name": "Conflicts of one day",
+      "works": "Given a day of activities — windows, durations, places, presence kinds and their resource profiles — and a travel matrix, it finds every conflict of time, travel and resources and draws the Marey thread with slack and deficit on every move, by code, no model.",
+      "ready": "Every conflict of a sample day (time, travel, resources) is found by code and the day is drawn as a Marey thread; a day with no conflict shows none (negative control).",
+      "items": [],
+      "status": "draft"
+    },
+    {
+      "n": 2,
+      "name": "Corrections and proposals",
+      "works": "For a conflicting activity it computes a correction (time, place, presence kind) or a proposal (another window, a split, one trip, a hand instead of presence), never moving a time the person set by itself.",
+      "ready": "For a conflicting activity at least one correction removes the conflict; a time the person set comes back only as a proposal (negative control: it is never moved by itself).",
+      "items": [],
+      "status": "draft"
+    },
+    {
+      "n": 3,
+      "name": "The projects’ doors",
+      "works": "With the core’s step 984 the projects send shapes through «check» (what-if, a tentative hold) and «place», and take the corrections back through their own door.",
+      "ready": "A project of a custom element asks «check», gets the conflict and its correction, applies it inside the window; with this element off the project works as before (negative control).",
+      "items": [],
+      "status": "draft"
+    }
+  ],
+  "decisions": [
+    {
+      "date": "2026-12-17",
+      "said": "(the person’s words are kept in study/, outside git — this repository is public)",
+      "gist": "A native element on the node’s subscription, part of the project."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(kept in study/)",
+      "gist": "Preparation only for now; the person leads this element himself, step by step."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(kept in study/)",
+      "gist": "The standard: projects hold every matter, its clock and its hands; this element is an advisor without hands — it never activates, never creates a matter or a branch, never reads a letter; it returns corrections and proposals only."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(kept in study/)",
+      "gist": "Named «Геохрон»: «Proactivity» stays the property of the whole system; the resource axis by Wickens’ multiple resource theory is this element’s own, not a field of the project’s shape."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(kept in study/)",
+      "gist": "A native element pre-installed in every Fractera project, like sign-in and the data stores."
+    }
+  ]
+}

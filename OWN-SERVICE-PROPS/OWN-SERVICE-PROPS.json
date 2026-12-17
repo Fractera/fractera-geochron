@@ -1,0 +1,46 @@
+{
+  "id": "geochron",
+  "name": "Геохрон",
+  "shortDescription": "The node’s planner of a person’s day on three axes — time, place and the person’s own resources (Wickens’ multiple resource theory). It takes the shape of the events of every element’s projects, checks the travel between places and which activities can run together, finds conflicts before they happen and gives the projects back only corrections and proposals: it never starts, creates or sends anything itself. (Preliminary — written by the core’s main agent at birth on 2026-12-17 from fractera-native-item-starter v0.1.107; the element’s agent refines it with its person.)",
+  "longDescription": "Three axes. TIME: windows (not earlier / not later), durations and order («after what») — interval algebra and a simple temporal network. PLACE: the person’s places with codes, a travel matrix, the Marey thread — one line of the body through the places in time, slack or deficit on every move — and stay clusters that fold one place’s matters into one interval. RESOURCES: what an activity occupies by Wickens’ multiple resource theory — perception (eyes, ears), code (words, space), response (hands, voice), attention, the body and its place — and how heavily; two activities run together when their interference stays low (training and a podcast — yes; training and a call — no; a call and writing a letter — no, both are words). A model does one job: it turns words into strict JSON — above all an activity’s resource profile, kept as a dictionary entry calibrated to the person, so a known activity costs no model; everything else is code. Rights: it never activates an event, never creates a matter or a branch, never reads a letter or a matter’s talk and never speaks to anyone; it creates only objects of the day — travel, slack, a stay cluster, a leave-by time. It is never on the path of «now»: an urgent event goes straight from a hand to its project and the person; this element learns of it afterwards and rearranges the rest of the day. When it is off, the projects work as before.",
+  "accepts": "From a project of an element of this node: the shape of an event — what the activity is (in words), its window, duration, place, presence kind (Anchor · Hold · Auto · Compatible · Remote), what it comes after and who set its time (the person, an agent, a trigger); a call to check (what-if, holding the window tentatively) or to place it. Never the matter’s content.",
+  "returns": "To that project only: corrections {time, place, presence kind} — applied by the project itself inside the window when an agent or a trigger set the time, a proposal when the person set it — and proposals (another window, a split into parts, one trip for several matters, a hand instead of presence); for the person’s screen, the plan of a day: the Marey thread, stay clusters, slack and deficit on every move, the conflicts.",
+  "designSkill": "impeccable",
+  "isFracteraArchitecture": true,
+  "framework": "next",
+  "elementType": "native",
+  "visibility": "node",
+  "network": {
+    "a2a": false,
+    "why": "Serves the projects of this node’s own elements and its person: the plan of a person’s day is not work for outside agents"
+  },
+  "calls": [
+    "auth",
+    "data",
+    "config",
+    "design"
+  ],
+  "messengers": {
+    "h2a": true,
+    "h2h": false,
+    "a2a": false
+  },
+  "power": {
+    "default": "on",
+    "switch": "auto",
+    "wakeOnCall": true,
+    "reason": {
+      "en": "Computes only when a project asks it to check or place an event; may sleep between calls and wakes on a call",
+      "ru": "Считает, только когда проект просит проверить или поставить событие; между вызовами может спать и просыпается по вызову"
+    }
+  },
+  "development": {
+    "steps": [
+      "1"
+    ],
+    "current": "1",
+    "state": "planning",
+    "next": "wait for your person’s word: he leads this element himself, step by step (Roma, 2026-12-17: «Я буду лично участвовать в процессе»)",
+    "at": "2026-12-17T16:58:44.753Z"
+  }
+}
