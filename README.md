@@ -113,6 +113,68 @@ moving, a crossing is two trains meeting. Geochron draws you the same way. Place
 The thread is where grouping becomes visible: fewer slanted segments mean fewer trips, and more stacked activities in a lane mean more
 done in parallel. It is also where you regroup by hand.
 
+## Travel time: where the minutes come from
+
+Every trip on the thread shows where its minutes came from, and you choose how precise and how automatic that is. In Geochron's
+settings, tick one source or several:
+
+| Source | Mark | Cost | What it knows | Who it suits |
+|---|---|---|---|---|
+| Exactly 30 minutes | ⏱ | free | nothing: a flat allowance per trip; ticking it turns the others off | someone who travels little and would rather not think about roads |
+| Straight line | 📐 | free, offline | the distance and the kind of transport | everyone, as the fallback |
+| Own maps (the «Routes» element) | 🗺 | free, the server's memory | streets, one-way systems, turn bans; transit where the city publishes timetables | most people |
+| Your notes | ✋ | one model pass per note | what only you know: road works, the jam by the stadium | most people |
+| Your trips | 🚶 | free | how long your roads really take, by hour and weekday | anyone whose routes repeat |
+| Live traffic API | 📡 | paid, your own key | traffic, closures, transit | people with more than about ten new addresses a day: a delivery driver, a field technician |
+
+With own maps on, the straight line becomes the fallback for places outside your region; with the API on, own maps become the
+fallback. Your notes and your trips add to any choice, and Geochron compares them with the main source. The API's mark is a
+satellite dish, because on the thread a red bolt already means you will be late.
+
+**The order for one trip A → B.**
+
+1. Find both places in the project's place book. The book lives in the projects; Geochron keeps none.
+2. Find what is already known: notes about the road A ↔ B and about each place («road works by the office» applies to every road to
+   and from the office), and your trips on that road at the same hour and weekday.
+3. With the API on, its number leads and is compared with your note and your trips. If they differ by more than ten minutes, the
+   trip gets an orange «!» and Geochron asks in the trip's chat which to trust: «API» closes the note, «me» keeps it as a lock for
+   that road.
+4. Without the API: a note that still holds, then your trips, then own maps, then the straight line. A place with no address gets 30
+   minutes and a question.
+5. The rougher the source, the more slack Geochron leaves before the next activity.
+
+**The straight line** is the distance between the two places' coordinates on the Earth's surface (the haversine formula), times a
+detour factor for city streets (about 1.3, tuned by your trips), divided by the average speed of the kind of transport. It is instant,
+free and needs no key or network. Home in Highbury to an office in Shoreditch is 3.08 km in a straight line: 3.08 × 1.3 ÷ 20 km/h ≈ 12
+minutes by car, while OSRM on OpenStreetMap gives 9.7 minutes without traffic. Short trips come out nearly right and long ones
+roughly, and those are the ones Geochron asks you about.
+
+**Own maps** are a native element, «Routes»: a router (OSRM or Valhalla) on the OpenStreetMap data of your region. It arrives with the
+node's base set asleep and without maps. Your region is downloaded and prepared once, only on your word, with its size and memory
+named first.
+
+**A note about a road has a life of its own.**
+
+1. It is born in the trip's chat («I know this road», or just in words) or in «Check the roads».
+2. A model reads the words once into strict data: from, to (or one place), minutes or «+N», the kind, the reason, from when and until
+   when. The kinds: right now (a jam), for a period (road works) and usually (a morning jam by the stadium, with hours and weekdays).
+   After a number you give, one tap says which: «always» or «only today». «Since 15 December road works between home and the office,
+   40 minutes instead of 10» becomes home ↔ office, 40 minutes, for a period, road works, from 15.12, until cancelled. A note holds
+   both ways unless you say «there».
+3. Geochron confirms it in one line, and you correct it in words if it misread you.
+4. Your words with their date go to the deep memory, in Geochron's own space; the number goes to Geochron's table in the node's data
+   layer. Each job lives in one store.
+5. Every plan on that road uses it while it holds, and the trip says «✋ your note from 15.12: road works».
+6. «Right now» ends with the trip. «For a period» with no end date gets one question after 14 days: «Are the road works still on?».
+   «Usually» lasts until you cancel it. The API and your trips are compared with it.
+7. It closes by your words, by its date or by the answer «API». Its history stays in the memory.
+
+**Where you see it.** A small source mark on every trip, whose colour still means slack: green, an orange «!», a red bolt. The day's
+header sums it up, «Roads: 2 by hand · 1 straight line · 1 no address», and «Check the roads» walks the rough trips one by one, the
+thinnest first, with the buttons 5 · 10 · 15 · 20 · other. A project's plan warns when a rough trip comes before an activity that needs
+you there in person, with a button straight to «Check the roads». Until the API arrives, its button opens a window saying the check
+is coming soon.
+
 ## Wickens' multiple resource theory, with examples
 
 Christopher Wickens' theory says two tasks get in each other's way when they ask for the same kind of resource. It separates four
@@ -218,9 +280,10 @@ confirms.
 3. **Manual modeling:** move, add to a group, take out of a group, pull from another period, lock, pick a window; each change kept as
    your decision.
 4. **The projects' doors:** `check` and `place`, with the projects' side of the standard in Fractera's core.
+5. **The roads:** the straight line and your notes first; then own maps (the «Routes» element) and the times of your real trips; live
+   traffic last, a paid source with your own key.
 
-Not now: live traffic and transit timetables, real-time event streams, heavy solvers and spatial databases before one person's day
-needs them.
+Not now: real-time event streams, heavy solvers and spatial databases before one person's day needs them.
 
 ## Part of Fractera
 
