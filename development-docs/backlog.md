@@ -14,3 +14,6 @@ Format, one line per item, address first:
 ```
 - `<path or page>` — <what is missing> · <why it is not done; the person's word if any> · <date>
 ```
+- `/en` (widget-static-geochron) — part two «Как это работает» has no English files (`how-en.json`, `flow-en.ts`) · SPEC §2.8: after Roma accepts the Russian page live · 2026-12-19
+- `flow-dur.client.tsx` — the yellow «!» of a deed without a duration is reachable only with real data; the landing's demo day has none · SPEC §2.3 p.10 · 2026-12-19
+- this element's git — no remote configured: the core's README 512db31 not pulled, the landing commits not pushed · the GitHub page names no repository · 2026-12-19

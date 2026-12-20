@@ -1,15 +1,19 @@
-import { FooterMenu } from "@/components/menu/footer/footer-menu.server"
+import { ProjectHeader } from "@/components/shell/project-header"
+import { ProjectFooter } from "@/components/shell/project-footer"
+import { publicShellData } from "@/lib/shell/public-shell-data"
 
-// THE PUBLIC FACE OF A NATIVE ELEMENT (core step 925; Roma, Telegram 4442, 4443, 2026-12-07: «у них не должен существовать вход в
-// аккаунт … пусть все нативные элементы будут идти вообще без шапки и без подвала … это исключить ошибки»). A store opens this page for
-// a buyer; a sign-in button here led into the author's accounts, not the buyer's. So: no header, no sign-in, no project footer — only
-// the Fractera mark, the last line of every page by law. The protected and guest layers keep the full shell.
+// THE PUBLIC FACE OF THIS ELEMENT (step 988-fin; Roma, Telegram 3035, 2026-12-19: «сделать правильный подвал и шапку ровно так как сделано
+// на проектах»). The header and the footer of projects.fractera.ai, with the data of `publicShellData` — and never a sign-in: core step
+// 925 (Roma, Telegram 4442, 4443) took the shell away because a sign-in here led a buyer into the author's accounts; the account stays
+// out (`account: null`), so its reason holds. The protected and guest layers keep the full shell with the site's own data.
 export default async function PublicLayerLayout({ children, params }: { children: React.ReactNode; params: Promise<{ lang: string }> }) {
   const { lang } = await params
+  const shell = publicShellData(lang)
   return (
     <>
+      <ProjectHeader data={shell} />
       {children}
-      <FooterMenu lang={lang} bare />
+      <ProjectFooter data={shell} />
     </>
   )
 }

@@ -1,0 +1,812 @@
+{
+ "B1": {
+  "note": "From here on it gets technical: how the calculation works.",
+  "kick": "How it works",
+  "h2": "What happens between your message and the day plan",
+  "h3a": "What the model does",
+  "pa": "The language model only turns your words into strict data: what the matter is, where it happens, how long it takes and what it needs.",
+  "h3b": "What the code works out",
+  "pb": "What can be done at the same time, how long it takes to get between places and where time runs short is worked out by ordinary code. So the same day is always laid out the same way, and every decision has a reason you can check.",
+  "ex": "the meeting with the solicitor was set for 14:05. The code worked out that after it Claire couldn’t take the bus back to the car and reach school by 15:30. On Wednesday Geochron asked for 13:50, and the solicitor agreed.",
+  "buttons": {
+   "primary": "How it’s built",
+   "why": "Why code does the maths",
+   "source": "Open Fractera on GitHub"
+  }
+ },
+ "B2": {
+  "kick": "Compatibility",
+  "h2": "What can be done at the same time",
+  "h3a": "How it works",
+  "pa": "Every activity has a profile by Christopher Wickens’ multiple resource theory: the stage (perception or response), the modality (vision or hearing), the kind of vision (focal or ambient) and the code (words or space). The interference of a pair is the sum of the two tasks’ demands (0–4) plus the number of shared dimensions (0–4), from 0 to 8 in all. Wickens names no cut-off, so the thresholds are ours: up to 3 goes together, 4–5 comes with a warning, from 6 only apart.",
+  "h3b": "What you get",
+  "pb": "Geochron itself puts side by side what doesn’t get in each other’s way, and what does it spreads out in time or warns about in advance. A call to Mum from the bus goes into the plan, and a talk with the children at the wheel gets a warning.",
+  "ex": "on Thursday at 16:35 Claire had both the final interview and a live seminar. Both need the same eyes, ears and attention: interference 8 out of 8, so the seminar goes to the recording.",
+  "cap": "Four pairs from Claire’s Thursday. Profiles rated by hand, the formula from Wickens (2008), Human Factors 50(3).",
+  "panel": {
+   "top": "Wickens 2008 · interference of a pair",
+   "dims": [
+    [
+     "st",
+     "stage"
+    ],
+    [
+     "mo",
+     "modality"
+    ],
+    [
+     "vi",
+     "vision"
+    ],
+    [
+     "co",
+     "code"
+    ]
+   ],
+   "verdict": {
+    "ok": "✓ Can go together",
+    "warn": "! Can, with a warning",
+    "no": "✕ Only apart"
+   },
+   "day": "Thu",
+   "load": "demand",
+   "conflict": "conflict",
+   "total": "interference",
+   "of": "of 8",
+   "none": "none"
+  }
+ },
+ "B3": {
+  "kick": "Groups",
+  "h2": "How matters fold into groups",
+  "h3a": "How it works",
+  "pa": "Geochron takes matters whose windows can meet and gathers them into groups of four kinds. A stay: several matters at one place in one visit. A route: matters at different places in one trip. A parallel: matters that run at the same time and by Wickens don’t get in each other’s way. A series: matters of one channel back to back. Groups nest inside each other, and a matter locked as “alone” joins none of them.",
+  "h3b": "What you get",
+  "pb": "Fewer trips and more time that works twice: while the tyres are changed, the call goes on; while the children train, the interview goes on. The twenty-five events of Claire’s Thursday fitted into 11 places and 14 trips.",
+  "ex": "at 16:30 Ava is at volleyball, Leo at wrestling, and the house is being cleaned. Meanwhile Claire, in the car by Leo’s gym, holds the final interview by video, and right after it writes her decision to the recruiter while the impression is fresh.",
+  "cap": "The groups of Claire’s Thursday. Times and places from her day, the road by OSRM and TfL.",
+  "panel": {
+   "top": "Geochron · four kinds of groups",
+   "day": "Thu 17.12",
+   "without": "without Claire"
+  }
+ },
+ "GROUPS": [
+  {
+   "kind": "Stay",
+   "where": "Tyre fitter on Holloway Road",
+   "win": [
+    "09:25",
+    "10:20"
+   ],
+   "foot": "One stop, three matters",
+   "rows": [
+    {
+     "t": "09:25–10:20",
+     "h": "Tyre change",
+     "auto": true,
+     "s": "09:25",
+     "e": "10:20"
+    },
+    {
+     "t": "09:30–10:10",
+     "h": "Video call with the CEO from the waiting room",
+     "s": "09:30",
+     "e": "10:10"
+    },
+    {
+     "t": "10:12–10:15",
+     "h": "Call Mum: the craftsman comes at 10:30",
+     "s": "10:12",
+     "e": "10:15"
+    }
+   ]
+  },
+  {
+   "kind": "Route",
+   "where": "School → volleyball → wrestling",
+   "win": [
+    "15:30",
+    "16:25"
+   ],
+   "foot": "One trip, three stops",
+   "route": true,
+   "rows": [
+    {
+     "t": "15:30",
+     "h": "Pick up Ava and Leo",
+     "p": "school"
+    },
+    {
+     "leg": "🚗 7 min"
+    },
+    {
+     "t": "15:55",
+     "h": "Drop Ava off",
+     "p": "Holloway"
+    },
+    {
+     "leg": "🚗 13 min · slack +7"
+    },
+    {
+     "t": "16:20",
+     "h": "Drop Leo off",
+     "p": "Finsbury"
+    }
+   ]
+  },
+  {
+   "kind": "Parallel",
+   "where": "The car by Leo’s gym",
+   "win": [
+    "16:00",
+    "18:00"
+   ],
+   "foot": "Claire is busy with one matter, the rest run by themselves",
+   "rows": [
+    {
+     "t": "16:00–17:45",
+     "h": "Ava’s training",
+     "auto": true,
+     "s": "16:00",
+     "e": "17:45"
+    },
+    {
+     "t": "16:30–18:00",
+     "h": "Leo’s training",
+     "auto": true,
+     "s": "16:30",
+     "e": "18:00"
+    },
+    {
+     "t": "until 17:45",
+     "h": "Cleaning at home, Mum lets them in",
+     "auto": true,
+     "s": "16:00",
+     "e": "17:45"
+    },
+    {
+     "t": "16:35–17:35",
+     "h": "Final interview by video",
+     "s": "16:35",
+     "e": "17:35"
+    }
+   ]
+  },
+  {
+   "kind": "Series",
+   "where": "Words back to back, inside the parallel",
+   "win": [
+    "16:35",
+    "17:55"
+   ],
+   "foot": "A decision while the impression is fresh",
+   "rows": [
+    {
+     "t": "16:35–17:35",
+     "h": "Final interview",
+     "s": "16:35",
+     "e": "17:35"
+    },
+    {
+     "t": "17:38–17:55",
+     "h": "Rating the candidate and the decision for the recruiter",
+     "s": "17:38",
+     "e": "17:55"
+    }
+   ]
+  }
+ ],
+ "B4": {
+  "kick": "The road",
+  "h2": "How long the journey really takes",
+  "h3a": "How it works",
+  "pa": "Geochron takes travel time from the best source it knows. First come your notes about the road and your own trips: they are more accurate than any map. Next come its own maps on OpenStreetMap: streets, one-way traffic and banned turns, free and with no key. If there are none, the straight-line estimate remains, which always works, even offline. A place with no address gets exactly 30 minutes until you fill it in. Traffic comes in the next version, with your own key to a paid service, and Geochron will check your notes against it. The rougher the source, the more slack on the move.",
+  "h3b": "What you get",
+  "pb": "Places repeat: home, school, the office. Geochron remembers each place once, and the travel time by hour and day of the week, so a familiar road costs neither a request nor money. Every move shows where its minutes come from, and Geochron itself offers to check the rough ones: it takes a minute.",
+  "ex": "the road from Ava’s volleyball to Leo’s gym takes 13 minutes on its own maps without traffic. Geochron left 20 for it, slack +7 for traffic. The move is marked orange because its own maps don’t know the traffic.",
+  "cap": "A move of Claire’s Thursday: volleyball → wrestling. Time by OSRM, without traffic.",
+  "tiers": [
+   [
+    "Your notes",
+    "what you said about the roads: roadworks, traffic by the stadium",
+    "first",
+    false
+   ],
+   [
+    "Your trips",
+    "the real time of your journeys, more accurate than any map",
+    "learns",
+    false
+   ],
+   [
+    "Its own maps",
+    "OpenStreetMap: streets, one-way traffic, banned turns. Free, no key",
+    "✓ by default",
+    true
+   ],
+   [
+    "Straight-line estimate",
+    "distance × how winding the streets are, works offline",
+    "always",
+    false
+   ],
+   [
+    "Traffic",
+    "with your own key to a paid service",
+    "in the next version",
+    false
+   ]
+  ],
+  "places": [
+   "Home",
+   "School",
+   "Café",
+   "House for sale",
+   "Tyre fitter",
+   "Office",
+   "Studio",
+   "Solicitor",
+   "Volleyball",
+   "Wrestling",
+   "Dance"
+  ],
+  "panel": {
+   "top": "Geochron · the road",
+   "when": "Thu 17.12 · 16:00",
+   "tm": "16:00 → 16:20",
+   "h": "Ava’s volleyball, Holloway → Leo’s wrestling, Finsbury",
+   "l": "🚗 13 min on its own maps, without traffic",
+   "drive": "13 min on the way",
+   "spare": "slack +7",
+   "warnT": "Without traffic",
+   "warnD": "Its own maps know the streets but not what is on them right now, so the move has slack +7. Traffic comes in the next version.",
+   "srcH": "Sources of travel time",
+   "placesH": "Claire’s book of places · 11 places",
+   "cache": "→ 14 trips on Thursday: a familiar road is taken from memory"
+  }
+ },
+ "BS": {
+  "kick": "Accuracy",
+  "h2": "You decide how precisely to count the road",
+  "h3a": "How it works",
+  "pa": "Geochron’s settings have a list of travel-time sources, and you can tick one or several. “Exactly 30 minutes” counts nothing and turns the rest off. The straight-line estimate is free and always works, its own maps know the streets, and the API with traffic comes in the next version. Your notes and your trips add to any choice, and Geochron checks them against the main source. After every switch it replans the day and says in one line what has changed.",
+  "h3b": "What suits whom",
+  "pb": "Most people are best served by its own maps together with notes: places repeat, and Geochron quickly learns your roads. 30 minutes is enough for someone who travels little and doesn’t want to think about the road. The API with traffic is for those with more than ten new addresses every day, such as a delivery driver or a mobile repairman.",
+  "ex": "on 15 December Claire wrote: “there are roadworks between home and the office, it’s 40 minutes now instead of 10”. While notes are on, Geochron allows 40 minutes for this road and doesn’t wait for Claire to remember the roadworks herself. When they are over, one sentence will do.",
+  "cap": "One move and five settings. Straight line is the formula, its own maps are OSRM without traffic, the other minutes are an example.",
+  "rows": [
+   [
+    "30",
+    "⏱",
+    "Exactly 30 minutes",
+    "no calculation, turns the rest off",
+    ""
+   ],
+   [
+    "line",
+    "📐",
+    "Straight line",
+    "always and free",
+    ""
+   ],
+   [
+    "maps",
+    "🗺",
+    "Its own maps",
+    "by the streets, without traffic",
+    "most people"
+   ],
+   [
+    "notes",
+    "✋",
+    "Your notes",
+    "what you said about the roads",
+    "most people"
+   ],
+   [
+    "trips",
+    "🚶",
+    "Your trips",
+    "your real time",
+    ""
+   ],
+   [
+    "api",
+    "📡",
+    "API with traffic",
+    "paid, with your key · in the next version",
+    "delivery"
+   ]
+  ],
+  "states": [
+   {
+    "on": [
+     "30"
+    ],
+    "spare": [],
+    "travel": 30,
+    "label": "⏱ 30 min",
+    "status": "ok",
+    "push": "Exactly 30 minutes for every move. Email review at 08:30."
+   },
+   {
+    "on": [
+     "line"
+    ],
+    "spare": [],
+    "travel": 12,
+    "label": "📐 12 min",
+    "status": "ok",
+    "push": "Straight-line estimate on: 12 minutes. The email review moved to 08:12."
+   },
+   {
+    "on": [
+     "line",
+     "maps"
+    ],
+    "spare": [
+     "line"
+    ],
+    "travel": 10,
+    "label": "🗺 10 min",
+    "status": "ok",
+    "push": "Its own maps know the streets: 10 minutes. The straight line is now the fallback."
+   },
+   {
+    "on": [
+     "line",
+     "maps",
+     "notes"
+    ],
+    "spare": [
+     "line"
+    ],
+    "travel": 40,
+    "label": "✋ 40 min",
+    "status": "ok",
+    "push": "Found your note of 15.12: roadworks. Allowing 40 minutes, email review at 08:40."
+   },
+   {
+    "on": [
+     "line",
+     "maps",
+     "notes",
+     "api"
+    ],
+    "spare": [
+     "line",
+     "maps"
+    ],
+    "travel": 22,
+    "label": "📡 22 min",
+    "status": "warn",
+    "push": "API with traffic: 22 minutes, but the note says 40. Allowing 22 and asking in the road’s chat whether the roadworks are still on."
+   }
+  ],
+  "panel": {
+   "top": "Geochron · road sources",
+   "leg": "home → office",
+   "field": "Travel time",
+   "spare": "fallback",
+   "who": "Geochron",
+   "now": "now",
+   "home": "Home",
+   "office": "Office",
+   "a": "Team call",
+   "b": "Email review"
+  }
+ },
+ "B7": {
+  "kick": "The Marey thread",
+  "h2": "Say it in words, and Geochron replans the day",
+  "h3a": "How it works",
+  "pa": "Places run in lanes, time runs across. The matters of one place gather into a group: while the tyres are changed, Claire takes a call in the waiting room and rings Mum. Between the groups runs the thread of her body, as on Étienne-Jules Marey’s train timetable. Every move has one mark: green means there is slack, orange means it is thin, red means you won’t make it.",
+  "h3b": "What you get",
+  "pb": "Tap a matter or a move and a drawer opens on the right: details, chat, map and artifact. Groups open up, and you can add an event to any of them through a chat with the project. Matters don’t move on the diagram; Geochron builds the thread between them itself. To move a matter or change what matters in the day, say it in words: the model turns the sentence into rules, the code replans the day and shows the price of the decision.",
+  "ex": "Claire writes in the chat: “I’ll take the CEO call from the office.” There is no room for it between the review and the meeting with the design lead, so Geochron puts it at 12:10. The office runs on until 12:50, and Claire is 34 minutes late for the photo shoot at 12:30. Geochron says so at once and suggests keeping the call at the tyre fitter’s.",
+  "cap": "Claire’s Thursday morning: 6 places, 9 matters, 4 moves. Open the groups and tap the matters and the marks of the moves."
+ },
+ "B8": {
+  "kick": "Honestly",
+  "h2": "Where the method has its limits",
+  "h3a": "What Geochron doesn’t know",
+  "pa": "Wickens’ theory compares pairs of matters with each other but doesn’t say where “possible” ends. We chose the thresholds “up to 3” and “from 6” ourselves, and your corrections move them. Its own maps don’t know traffic or closures, so every move has slack, and where it may not be enough, an orange card hangs. Geochron ranks your notes about the road above the maps. When the API with traffic arrives in the next version, it will check every note against it and, if they differ by more than 10 minutes, ask you which to trust. Buses and trains are on its own maps only in cities that publish their timetables. In the first week Geochron makes more mistakes: it hasn’t seen your trips yet.",
+  "h3b": "What it stands on",
+  "pb": "The compatibility of matters comes from Christopher Wickens’ 2008 paper. Time is checked by Allen’s interval algebra and a simple temporal network, and the day is drawn like Marey’s train timetable. We haven’t read Wickens’ detailed 2002 matrix: every copy of the paper sits behind a bot check, and we chose not to get around it. We count by the simple 2008 model, which Wickens himself calls the same one. The language model doesn’t count time. If it misunderstood a matter, you correct it in words, and the correction stays for good.",
+  "ex": "Claire is invented, her day written by the Generative Agents method. But the travel minutes in it are measured: bus 243 from the studio to the solicitor takes 23 minutes by the TfL planner, the car from volleyball to wrestling 13 minutes by OSRM. OSRM doesn’t know traffic, so Geochron treats those 13 minutes as a lower bound and allows 20 for the road.",
+  "cap": "The interference scale from Wickens (2008), the sources of the method and of the example. Every link leads to the primary source.",
+  "panel": {
+   "top": "Geochron · limits and sources",
+   "page": "Wickens 2008 · p. 452",
+   "scaleH": "Interference of a pair, 0 to 8",
+   "zones": [
+    "can go together",
+    "warn",
+    "only apart"
+   ],
+   "note": "The dashed lines are our thresholds. The scale comes from the paper, but Wickens draws no line on it. Your corrections move the thresholds.",
+   "took": "Taken:",
+   "lim": "Limit:",
+   "more": "How it works in detail ↗",
+   "moreHref": "https://github.com/Fractera/web4-node-starter-kit"
+  }
+ },
+ "SRC": [
+  {
+   "h": "The method"
+  },
+  {
+   "a": "Wickens C. D., 2008.",
+   "t": "Multiple resources and mental workload.",
+   "j": "Human Factors 50(3): 449–455",
+   "links": [
+    [
+     "https://doi.org/10.1518/001872008X288394",
+     "doi:10.1518/001872008X288394"
+    ]
+   ],
+   "took": "four dimensions and the interference of a pair from 0 to 8 (pp. 450–452).",
+   "lim": "there is no “possible / impossible” line (pp. 452–453)."
+  },
+  {
+   "a": "Wickens C. D., 2002.",
+   "t": "Multiple resources and performance prediction.",
+   "j": "Theoretical Issues in Ergonomics Science 3(2): 159–177",
+   "links": [
+    [
+     "https://doi.org/10.1080/14639220210123806",
+     "doi:10.1080/14639220210123806"
+    ]
+   ],
+   "limL": "Not read:",
+   "lim": "every copy sits behind a bot check, its detailed matrix is not used."
+  },
+  {
+   "a": "Allen J. F., 1983.",
+   "t": "Maintaining knowledge about temporal intervals.",
+   "j": "Communications of the ACM 26(11): 832–843",
+   "links": [
+    [
+     "https://doi.org/10.1145/182.358434",
+     "doi:10.1145/182.358434"
+    ]
+   ],
+   "took": "the 13 relations of two time intervals.",
+   "lim": "relations without minutes; the minutes are counted by the temporal network."
+  },
+  {
+   "a": "Dechter R., Meiri I., Pearl J., 1991.",
+   "t": "Temporal constraint networks.",
+   "j": "Artificial Intelligence 49: 61–95",
+   "links": [
+    [
+     "https://doi.org/10.1016/0004-3702(91)90006-6",
+     "doi:10.1016/0004-3702(91)90006-6"
+    ]
+   ],
+   "took": "the check “end + road + slack ≤ start” in polynomial time.",
+   "lim": "it quickly checks a given order of matters; a separate step chooses that order."
+  },
+  {
+   "a": "Marey É.-J., 1878.",
+   "t": "La méthode graphique dans les sciences expérimentales.",
+   "j": "Paris: G. Masson",
+   "took": "the train timetable: time across, places down."
+  },
+  {
+   "h": "The example: Claire’s day"
+  },
+  {
+   "a": "Park J. S. et al., 2023.",
+   "t": "Generative Agents: Interactive Simulacra of Human Behavior.",
+   "j": "arXiv",
+   "links": [
+    [
+     "https://arxiv.org/abs/2304.03442",
+     "arXiv:2304.03442"
+    ]
+   ],
+   "took": "the day first in broad strokes, then by the hour, then in pieces of 5–15 minutes.",
+   "lim": "Claire and her day are invented."
+  },
+  {
+   "a": "OSRM and TfL Journey Planner,",
+   "t": "the road for 16–18 December 2026.",
+   "j": "map © OpenStreetMap contributors · Powered by TfL Open Data",
+   "links": [
+    [
+     "https://project-osrm.org",
+     "project-osrm.org"
+    ],
+    [
+     "https://api.tfl.gov.uk",
+     "api.tfl.gov.uk"
+    ]
+   ],
+   "took": "the car by OSRM; bus, Tube and walking by TfL.",
+   "lim": "OSRM counts without traffic, so it is a lower bound."
+  }
+ ],
+ "PAIRS": [
+  {
+   "a": {
+    "t": "09:30–10:10",
+    "h": "A call while the tyres are changed",
+    "d": 2,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "vision",
+      "hearing"
+     ],
+     "vi": [
+      "focal"
+     ],
+     "co": [
+      "words",
+      "space"
+     ]
+    }
+   },
+   "b": {
+    "t": "09:25–10:20",
+    "h": "Tyres before the first frost",
+    "d": 0,
+    "auto": "runs without Claire",
+    "lv": {
+     "st": [],
+     "mo": [],
+     "vi": [],
+     "co": []
+    }
+   },
+   "note": "The tyres are changed without Claire; this task needs nothing from her."
+  },
+  {
+   "a": {
+    "t": "14:32–14:35",
+    "h": "Calling Mum from the bus",
+    "d": 1,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "hearing"
+     ],
+     "vi": [],
+     "co": [
+      "words"
+     ]
+    }
+   },
+   "b": {
+    "t": "14:25–15:00",
+    "h": "Bus 243: solicitor → office",
+    "d": 1,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "vision"
+     ],
+     "vi": [
+      "ambient"
+     ],
+     "co": [
+      "space"
+     ]
+    }
+   },
+   "note": "Only the stage is shared. The call needs ears and voice, the ride needs eyes."
+  },
+  {
+   "a": {
+    "t": "15:40–15:47",
+    "h": "At the wheel: school → volleyball",
+    "d": 2,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "vision"
+     ],
+     "vi": [
+      "ambient",
+      "focal"
+     ],
+     "co": [
+      "space"
+     ]
+    }
+   },
+   "b": {
+    "t": "15:40–15:47",
+    "h": "Talking with the children in the car",
+    "d": 1,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "hearing"
+     ],
+     "vi": [],
+     "co": [
+      "words"
+     ]
+    }
+   },
+   "note": "The plan doesn’t change. The trip’s card gets one more line: the talk is easy, the road is hard."
+  },
+  {
+   "a": {
+    "t": "16:35–17:35",
+    "h": "Final interview by video",
+    "d": 2,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "vision",
+      "hearing"
+     ],
+     "vi": [
+      "focal"
+     ],
+     "co": [
+      "words"
+     ]
+    }
+   },
+   "b": {
+    "t": "16:35–17:50",
+    "h": "Live seminar of programme B",
+    "d": 2,
+    "lv": {
+     "st": [
+      "perception",
+      "response"
+     ],
+     "mo": [
+      "vision",
+      "hearing"
+     ],
+     "vi": [
+      "focal"
+     ],
+     "co": [
+      "words"
+     ]
+    }
+   },
+   "note": "The seminar goes to the recording; Claire will watch it later."
+  }
+ ],
+ "FIN": {
+  "kick": "Fractera",
+  "h2": "Geochron comes with every Fractera node",
+  "p": "It lays the day out across places and roads, counts the slack and the price of every decision, and you decide. It wakes up when you start planning.",
+  "install": [
+   "Install Fractera",
+   "https://github.com/Fractera/web4-node-starter-kit"
+  ],
+  "source": [
+   "Open source",
+   "https://github.com/Fractera/web4-node-starter-kit"
+  ]
+ },
+ "example": "For example,",
+ "pause": "Pause",
+ "play": "Play",
+ "SEC": {
+  "kick": "Secretary",
+  "h2": "An overdue matter won’t drown in the chat",
+  "lead": "You chat with the Personal HQ about anything, and an overdue reminder moves down to the bottom of the feed by itself: the old one disappears, the new one shows how late you are. Press “Done”, and Geochron replans the rest of the day under the hood while the secretary offers two options with their price.",
+  "ex": "on Thursday Claire was planning Barcelona with the secretary and missed the reminder to pick up the children at 15:30. It moved down the chat twice more, the last time marked “30 minutes ago”. Claire pressed “Done”, and the secretary saw the main thing at once: at 16:35 there is the final interview with Amara, and she will be at the wheel. Claire cancelled it with one tap and sent the messages to Amara, the recruiter and Ava’s coach herself.",
+  "cap": "The Personal HQ chat in Telegram. Sample data.",
+  "callout": "Overdue reminders surface in the chat from time to time until they are closed. Each time with the new lateness.",
+  "day": "Thursday, 17 December",
+  "chats": "‹ Chats",
+  "hq": "Personal HQ",
+  "bot": "bot",
+  "field": "Message",
+  "who": "🗂 Secretary",
+  "rem": {
+   "head": "⏰ 15:30 · Time to pick up Ava and Leo",
+   "body": "The school in Highbury, the gates close at 15:40.",
+   "late": "❗️ Overdue",
+   "ok": "✅ Done",
+   "done": "✅ Done at 16:00 · 30 minutes late"
+  },
+  "units": {
+   "s": [
+    "second",
+    "seconds",
+    "seconds"
+   ],
+   "m": [
+    "minute",
+    "minutes",
+    "minutes"
+   ],
+   "ago": "ago",
+   "min": "min",
+   "en": true
+  },
+  "talk": [
+   [
+    "out",
+    "Before I leave the office, let’s plan Barcelona",
+    "15:24"
+   ],
+   [
+    "in",
+    "Let’s. The four of you, 27–30 December? There is a direct flight from Gatwick at 9:40, two hours in the air.",
+    "15:25"
+   ],
+   [
+    "out",
+    "Yes, the four of us. And a hotel near the Sagrada Família",
+    "15:27"
+   ],
+   [
+    "in",
+    "I found three hotels a ten-minute walk away. The quietest is Casa Gaudí: a family room, €210 a night.",
+    "15:29"
+   ],
+   [
+    "out",
+    "Take Casa Gaudí. And what can the kids see besides the cathedral?",
+    "15:32"
+   ],
+   [
+    "in",
+    "Park Güell and the aquarium, both close to the hotel. Better book the Sagrada Família tickets now: they sell out over the holidays.",
+    "15:38"
+   ],
+   [
+    "out",
+    "Book the morning of the 28th, for all of us",
+    "15:47"
+   ],
+   [
+    "in",
+    "Done: 28 December, 10:15, four tickets. Added to the trip plan.",
+    "15:53"
+   ]
+  ],
+  "think": "✨ The secretary is looking at the day…",
+  "think2": "✨ The secretary is changing the plan…",
+  "ans": [
+   "You picked the children up 30 minutes late. The main thing: at 16:35 there is the final interview with Amara, and you will be at the wheel, and you can’t talk while driving. A message to Ava’s coach is ready. Two options:",
+   "16:01"
+  ],
+  "opts": [
+   "❌ Cancel today’s interview",
+   "↔ Shift: the interview at 16:45, Ava 20 minutes later"
+  ],
+  "done": [
+   "Done ✅ Today’s interview is cancelled; I’ll suggest a new time for tomorrow. The changes are marked in the plan. Send the messages with one tap:",
+   "16:01"
+  ],
+  "sends": [
+   "→ to Amara: “Sorry, today won’t work…”",
+   "→ to the recruiter",
+   "→ to Ava’s coach: “Ava will be 20 minutes late”"
+  ],
+  "clock": "The scene’s clock: 15:30 plus the lateness"
+ }
+}

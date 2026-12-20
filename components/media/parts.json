@@ -1,0 +1,20 @@
+{
+  "_": "Cards of the media parts of components/media (node step 725-5). A new shared media part gets its card here.",
+  "parts": [
+    {
+      "id": "media-static-image",
+      "kind": "primitive",
+      "path": "components/media/static-image.server.tsx",
+      "export": "StaticImage",
+      "what": {
+        "en": "A static picture of this element by its string path, with its size and the build-time blur from lib/images/previews.generated.ts: the blur arrives in the HTML, the picture replaces it when loaded.",
+        "ru": "Статическая картинка элемента по строковому пути, с размерами и размытым превью сборки из lib/images/previews.generated.ts: превью приходит в HTML, картинка заменяет его, когда загрузится."
+      },
+      "how": "import { StaticImage } from \"@/components/media/static-image.server\" — never a raw next/image for a picture of public/.",
+      "words": {
+        "en": ["static image", "blur placeholder", "hero picture"],
+        "ru": ["статическая картинка", "размытое превью", "картинка первого экрана"]
+      }
+    }
+  ]
+}

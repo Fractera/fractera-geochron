@@ -1,0 +1,4626 @@
+{
+ "$schema": "geochron-scenario/0.1 (draft, this element's own)",
+ "title": "Three days of Claire Whitmore — London, Wed 16 – Fri 18 Dec 2026",
+ "timezone": "Europe/London (GMT, = UTC in December)",
+ "densestDay": "2026-12-17",
+ "sources": {
+  "travelPublic": "https://api.tfl.gov.uk/Journey/JourneyResults/ (TfL Unified API, anonymous, queried 2026-12-17; Powered by TfL Open Data)",
+  "travelCar": "https://router.project-osrm.org/ (OSRM demo server, free-flow, no live traffic)",
+  "method": "https://arxiv.org/abs/2304.03442",
+  "timeUse": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/incomeandwealth/bulletins/timeuseintheuk/latest"
+ },
+ "persona": {
+  "name": "Claire Whitmore",
+  "fictional": true
+ },
+ "places": [
+  {
+   "code": "HOM",
+   "name": "Home — a Victorian terrace house",
+   "area": "Highbury, N5",
+   "lat": 51.5525,
+   "lon": -0.0985,
+   "kind": "private, fictional address"
+  },
+  {
+   "code": "SCH",
+   "name": "The children's primary school",
+   "area": "Highbury, N5",
+   "lat": 51.5495,
+   "lon": -0.101,
+   "kind": "fictional school"
+  },
+  {
+   "code": "CAF",
+   "name": "A neighbourhood bakery-café (the friends' table)",
+   "area": "Highbury Park, N5",
+   "lat": 51.556,
+   "lon": -0.0975,
+   "kind": "fictional café; a chain bakery would do"
+  },
+  {
+   "code": "GYM",
+   "name": "A premium gym — strength and Pilates classes",
+   "area": "Angel, Islington, N1",
+   "lat": 51.5385,
+   "lon": -0.103,
+   "kind": "assumption: a chain club of this kind near Angel"
+  },
+  {
+   "code": "OFC",
+   "name": "Northwind Pay HQ (fictional company)",
+   "area": "Shoreditch, EC2A, near Old Street",
+   "lat": 51.526,
+   "lon": -0.0855,
+   "kind": "fictional office; parking bay assumed"
+  },
+  {
+   "code": "PHO",
+   "name": "Portrait photographer's daylight studio",
+   "area": "Clerkenwell, EC1",
+   "lat": 51.5228,
+   "lon": -0.104,
+   "kind": "fictional studio"
+  },
+  {
+   "code": "LAW",
+   "name": "Conveyancing partner of a law firm",
+   "area": "Lincoln's Inn Fields, Holborn, WC2",
+   "lat": 51.516,
+   "lon": -0.117,
+   "kind": "fictional firm"
+  },
+  {
+   "code": "PRP",
+   "name": "The house for sale — a 4-bed terrace",
+   "area": "Stoke Newington, N16",
+   "lat": 51.561,
+   "lon": -0.085,
+   "kind": "fictional listing"
+  },
+  {
+   "code": "PR2",
+   "name": "A house for sale — a 4-bed Victorian semi (viewing #16)",
+   "area": "Highbury Hill, N5",
+   "lat": 51.5565,
+   "lon": -0.103,
+   "kind": "fictional listing"
+  },
+  {
+   "code": "TYR",
+   "name": "A tyre and car service centre",
+   "area": "Holloway Road, N7",
+   "lat": 51.553,
+   "lon": -0.113,
+   "kind": "assumption: a chain tyre centre on this road"
+  },
+  {
+   "code": "WRS",
+   "name": "Leo's wrestling club (leisure centre hall)",
+   "area": "Finsbury, EC1V",
+   "lat": 51.5265,
+   "lon": -0.095,
+   "kind": "assumption: a youth club in a public leisure centre"
+  },
+  {
+   "code": "VOL",
+   "name": "Ava's volleyball club (sports hall)",
+   "area": "Holloway, N7",
+   "lat": 51.5605,
+   "lon": -0.111,
+   "kind": "assumption: a youth club in a public leisure centre"
+  },
+  {
+   "code": "DNC",
+   "name": "Dance studios — evening contemporary class",
+   "area": "Covent Garden, WC2",
+   "lat": 51.5148,
+   "lon": -0.1235,
+   "kind": "assumption: a public drop-in dance studio"
+  },
+  {
+   "code": "RST",
+   "name": "A Bombay-café-style restaurant (friends' dinner)",
+   "area": "King's Cross, N1C",
+   "lat": 51.5352,
+   "lon": -0.1255,
+   "kind": "assumption: a public restaurant"
+  },
+  {
+   "code": "ANY",
+   "name": "Online / anywhere",
+   "area": "—",
+   "lat": null,
+   "lon": null,
+   "kind": "not a place: a compatibility"
+  }
+ ],
+ "lanes": [
+  {
+   "id": "M01",
+   "project": "Northwind Pay",
+   "name": "Q1 2027 product roadmap & board pack",
+   "note": "she is CPO and co-founder (8% equity); board meets 13 Jan"
+  },
+  {
+   "id": "M02",
+   "project": "Northwind Pay",
+   "name": "Run the product organisation (≈140 people)",
+   "note": "1:1s, reviews, hiring"
+  },
+  {
+   "id": "M03",
+   "project": "Northwind Pay",
+   "name": "Company Christmas town hall",
+   "note": "she presents the product year"
+  },
+  {
+   "id": "M04",
+   "project": "Family",
+   "name": "School runs — Ava (11) and Leo (9)",
+   "note": "same primary school; last day of term Fri 18 Dec (assumption)"
+  },
+  {
+   "id": "M05",
+   "project": "Family",
+   "name": "Leo's wrestling",
+   "note": "youth club, Tue/Thu"
+  },
+  {
+   "id": "M06",
+   "project": "Family",
+   "name": "Ava's volleyball",
+   "note": "youth club, Mon/Thu; carpool with another parent"
+  },
+  {
+   "id": "M07",
+   "project": "Family home",
+   "name": "Buy a larger house",
+   "note": "a new project this month: viewing → offer → conveyancing"
+  },
+  {
+   "id": "M08",
+   "project": "Car",
+   "name": "Winter tyres",
+   "note": "booked change at a tyre centre"
+  },
+  {
+   "id": "M09",
+   "project": "Body",
+   "name": "Strength & Pilates at the gym",
+   "note": "Wed, Fri mornings"
+  },
+  {
+   "id": "M10",
+   "project": "Body",
+   "name": "Contemporary dance class",
+   "note": "Thursday evenings"
+  },
+  {
+   "id": "M11",
+   "project": "Friends",
+   "name": "Morning coffee with Sophie and Priya",
+   "note": "after the school drop"
+  },
+  {
+   "id": "M12",
+   "project": "Friends",
+   "name": "Friday dinner with the girls",
+   "note": "Christmas dinner, four friends"
+  },
+  {
+   "id": "M13",
+   "project": "Growth",
+   "name": "Programme A — executive leadership course",
+   "note": "self-paced modules + journal, 25 min a morning"
+  },
+  {
+   "id": "M14",
+   "project": "Growth",
+   "name": "Programme B — product strategy cohort",
+   "note": "live online seminar, Thursdays"
+  },
+  {
+   "id": "M15",
+   "project": "Personal brand",
+   "name": "LinkedIn portfolio",
+   "note": "a new project: photo shoot → retouch → profile + post"
+  },
+  {
+   "id": "M16",
+   "project": "Personal brand",
+   "name": "Online life — LinkedIn, Instagram, newsletter",
+   "note": "posts, replies, a monthly newsletter"
+  },
+  {
+   "id": "M17",
+   "project": "Hiring a Product Owner",
+   "name": "Hire a Product Owner for Payments",
+   "note": "vacancy since 19 Oct; the final round with her on Thu 17 Dec"
+  },
+  {
+   "id": "M18",
+   "project": "Home",
+   "name": "Repair the bedroom wardrobe door",
+   "note": "a furniture repairer at home; Grandma lets him in"
+  },
+  {
+   "id": "M19",
+   "project": "Home",
+   "name": "House cleaning",
+   "note": "a cleaning service, fortnightly; Grandma lets them in"
+  }
+ ],
+ "unscheduled": [
+  {
+   "matter": "M07",
+   "name": "Mortgage in principle — upload payslips"
+  },
+  {
+   "matter": "M04",
+   "name": "Book the children's passports renewal"
+  },
+  {
+   "matter": "M08",
+   "name": "Book the car's MOT (due February)"
+  },
+  {
+   "matter": "M02",
+   "name": "Christmas gifts for the product leads (12)"
+  },
+  {
+   "matter": "M16",
+   "name": "Draft the January newsletter"
+  },
+  {
+   "matter": "M14",
+   "name": "Programme B — watch Thursday's seminar recording (the live slot went to the final interview)"
+  }
+ ],
+ "balls": [
+  {
+   "id": "E01",
+   "day": "2026-12-16",
+   "start": "06:15",
+   "end": "07:10",
+   "minutes": 55,
+   "place": "GYM",
+   "matter": "M09",
+   "name": "Strength class",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "eyes",
+    "attention"
+   ]
+  },
+  {
+   "id": "E02",
+   "day": "2026-12-16",
+   "start": "07:25",
+   "end": "07:58",
+   "minutes": 33,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Breakfast, bags, uniforms",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice",
+    "attention"
+   ],
+   "note": "Programme A audio lesson in one ear (Compatible)"
+  },
+  {
+   "id": "E03",
+   "day": "2026-12-16",
+   "start": "07:35",
+   "end": "07:55",
+   "minutes": 20,
+   "place": "ANY",
+   "matter": "M13",
+   "name": "Programme A — audio module 7",
+   "kind": "personal",
+   "presence": "Compatible",
+   "channels": [
+    "ears"
+   ],
+   "note": "runs over breakfast"
+  },
+  {
+   "id": "E04",
+   "day": "2026-12-16",
+   "start": "08:05",
+   "end": "08:15",
+   "minutes": 10,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "School drop",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ]
+  },
+  {
+   "id": "E05",
+   "day": "2026-12-16",
+   "start": "08:30",
+   "end": "09:00",
+   "minutes": 30,
+   "place": "CAF",
+   "matter": "M11",
+   "name": "Coffee with Sophie and Priya",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E06",
+   "day": "2026-12-16",
+   "start": "09:35",
+   "end": "11:05",
+   "minutes": 90,
+   "place": "OFC",
+   "matter": "M02",
+   "name": "Exec team weekly",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention",
+    "eyes"
+   ]
+  },
+  {
+   "id": "E07",
+   "day": "2026-12-16",
+   "start": "11:05",
+   "end": "12:30",
+   "minutes": 85,
+   "place": "OFC",
+   "matter": "M01",
+   "name": "Roadmap working session with the product leads",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E08",
+   "day": "2026-12-16",
+   "start": "12:30",
+   "end": "12:50",
+   "minutes": 20,
+   "place": "OFC",
+   "matter": "M16",
+   "name": "Lunch at the desk + LinkedIn replies",
+   "kind": "personal",
+   "presence": "Compatible",
+   "channels": [
+    "eyes",
+    "hands"
+   ]
+  },
+  {
+   "id": "E09",
+   "day": "2026-12-16",
+   "start": "13:30",
+   "end": "14:10",
+   "minutes": 40,
+   "place": "PRP",
+   "matter": "M07",
+   "name": "House viewing with the estate agent",
+   "kind": "new project",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E10",
+   "day": "2026-12-16",
+   "start": "14:50",
+   "end": "15:35",
+   "minutes": 45,
+   "place": "OFC",
+   "matter": "M02",
+   "name": "Hiring panel — Head of Design",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E11",
+   "day": "2026-12-16",
+   "start": "15:40",
+   "end": "16:55",
+   "minutes": 75,
+   "place": "OFC",
+   "matter": "M01",
+   "name": "Customer advisory call (3 banks)",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E12",
+   "day": "2026-12-16",
+   "start": "15:15",
+   "end": "17:15",
+   "minutes": 120,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "Pick-up by the childminder (agreed)",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "delegated: James is away Wed–Thu (assumption)"
+  },
+  {
+   "id": "E13",
+   "day": "2026-12-16",
+   "start": "18:15",
+   "end": "19:15",
+   "minutes": 60,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Dinner and homework",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E14",
+   "day": "2026-12-16",
+   "start": "19:30",
+   "end": "20:00",
+   "minutes": 30,
+   "place": "HOM",
+   "matter": "M13",
+   "name": "Programme A — reading and journal",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "hands",
+    "attention"
+   ]
+  },
+  {
+   "id": "E15",
+   "day": "2026-12-16",
+   "start": "20:05",
+   "end": "20:20",
+   "minutes": 15,
+   "place": "ANY",
+   "matter": "M06",
+   "name": "Agree Thursday's volleyball carpool (WhatsApp)",
+   "kind": "personal",
+   "presence": "Remote",
+   "channels": [
+    "eyes",
+    "hands"
+   ],
+   "note": "agreed with her: Ava rides home with another parent"
+  },
+  {
+   "id": "E16",
+   "day": "2026-12-16",
+   "start": "20:25",
+   "end": "20:55",
+   "minutes": 30,
+   "place": "ANY",
+   "matter": "M07",
+   "name": "Call the lawyer's assistant: book Thursday 13:50 (not 14:05 — C1)",
+   "kind": "personal",
+   "presence": "Remote",
+   "channels": [
+    "ears",
+    "voice"
+   ]
+  },
+  {
+   "id": "E17",
+   "day": "2026-12-17",
+   "start": "06:20",
+   "end": "06:45",
+   "minutes": 25,
+   "place": "HOM",
+   "matter": "M13",
+   "name": "Programme A — module 8 and journal",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "hands",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "self-paced reading and a written journal: easy [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E18",
+   "day": "2026-12-17",
+   "start": "06:50",
+   "end": "07:40",
+   "minutes": 50,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Breakfast, the Christmas-jumper hunt",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal",
+     "ambient"
+    ],
+    "codes": [
+     "spatial",
+     "verbal"
+    ],
+    "responses": [
+     "manual",
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "routine family morning, searching and talking: easy [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E19",
+   "day": "2026-12-17",
+   "start": "08:00",
+   "end": "08:10",
+   "minutes": 10,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "School drop",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a short walk to the gate and goodbyes: easy [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E20",
+   "day": "2026-12-17",
+   "start": "08:15",
+   "end": "08:50",
+   "minutes": 35,
+   "place": "CAF",
+   "matter": "M11",
+   "name": "Coffee with Sophie and Priya",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory",
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a friendly conversation: easy [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E21",
+   "day": "2026-12-17",
+   "start": "09:25",
+   "end": "10:20",
+   "minutes": 55,
+   "place": "TYR",
+   "matter": "M08",
+   "name": "Winter tyres fitted",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "the car is serviced without her",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "E22",
+     "from": "09:30",
+     "to": "10:10",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E55",
+     "from": "10:12",
+     "to": "10:15",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E22",
+   "day": "2026-12-17",
+   "start": "09:30",
+   "end": "10:10",
+   "minutes": 40,
+   "place": "TYR",
+   "matter": "M01",
+   "name": "Video call: roadmap sync with the CEO (from the waiting lounge)",
+   "kind": "meeting",
+   "presence": "Remote",
+   "channels": [
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "note": "Hold at TYR + Remote meeting in parallel with the Auto tyre change",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal",
+     "spatial"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a decision call with the CEO over slides: difficult [A]",
+   "overlaps": [
+    {
+     "with": "E21",
+     "from": "09:30",
+     "to": "10:10",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E23",
+   "day": "2026-12-17",
+   "start": "10:45",
+   "end": "11:45",
+   "minutes": 60,
+   "place": "OFC",
+   "matter": "M01",
+   "name": "Quarterly roadmap review",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal",
+     "spatial"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a quarterly review with charts and trade-offs: difficult [A]",
+   "overlaps": [
+    {
+     "with": "E54",
+     "from": "10:45",
+     "to": "11:45",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E24",
+   "day": "2026-12-17",
+   "start": "11:50",
+   "end": "12:10",
+   "minutes": 20,
+   "place": "OFC",
+   "matter": "M02",
+   "name": "1:1 with the design lead",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory",
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a routine 1:1: easy [A]",
+   "overlaps": [
+    {
+     "with": "E54",
+     "from": "11:50",
+     "to": "12:10",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E25",
+   "day": "2026-12-17",
+   "start": "12:30",
+   "end": "13:25",
+   "minutes": 55,
+   "place": "PHO",
+   "matter": "M15",
+   "name": "LinkedIn portfolio shoot",
+   "kind": "new project",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "eyes",
+    "voice",
+    "attention"
+   ],
+   "note": "a sandwich between outfit changes",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory",
+     "visual"
+    ],
+    "visualChannels": [
+     "focal",
+     "ambient"
+    ],
+    "codes": [
+     "spatial",
+     "verbal"
+    ],
+    "responses": [
+     "manual",
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "posing on the photographer's directions: easy [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E26",
+   "day": "2026-12-17",
+   "start": "13:25",
+   "end": "07:40",
+   "minutes": 1095,
+   "place": "ANY",
+   "matter": "M15",
+   "name": "Retouching of 12 selected photos (photographer)",
+   "kind": "work process",
+   "presence": "Auto",
+   "channels": [],
+   "note": "ready Fri ~07:40",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "L14",
+     "from": "13:25",
+     "to": "13:48",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E27",
+     "from": "13:50",
+     "to": "14:25",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L15",
+     "from": "14:25",
+     "to": "15:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E57",
+     "from": "14:32",
+     "to": "14:35",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "14:45",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L16",
+     "from": "15:05",
+     "to": "15:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E28",
+     "from": "15:30",
+     "to": "15:40",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L17",
+     "from": "15:40",
+     "to": "15:47",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E29",
+     "from": "15:55",
+     "to": "16:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:00",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L18",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E31",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E32",
+     "from": "16:30",
+     "to": "18:00",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E33",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E53",
+     "from": "17:38",
+     "to": "17:55",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E34",
+     "from": "18:00",
+     "to": "18:05",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L19",
+     "from": "18:05",
+     "to": "18:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E35",
+     "from": "18:35",
+     "to": "19:15",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L20",
+     "from": "19:18",
+     "to": "19:57",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E36",
+     "from": "20:00",
+     "to": "21:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L21",
+     "from": "21:15",
+     "to": "21:51",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E37",
+     "from": "21:55",
+     "to": "22:20",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E27",
+   "day": "2026-12-17",
+   "start": "13:50",
+   "end": "14:25",
+   "minutes": 35,
+   "place": "LAW",
+   "matter": "M07",
+   "name": "Conveyancing: offer terms and searches",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "eyes",
+    "attention"
+   ],
+   "note": "moved from 14:05 — agreed with her Wed evening (see conflict C1)",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory",
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "legal terms of a house purchase, documents on the table: difficult [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "13:50",
+     "to": "14:25",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E28",
+   "day": "2026-12-17",
+   "start": "15:30",
+   "end": "15:40",
+   "minutes": 10,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "Pick-up: Ava and Leo",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "finding two children at the gate: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "15:30",
+     "to": "15:40",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "15:30",
+     "to": "15:40",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E29",
+   "day": "2026-12-17",
+   "start": "15:55",
+   "end": "16:00",
+   "minutes": 5,
+   "place": "VOL",
+   "matter": "M06",
+   "name": "Drop Ava at volleyball",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a hand-over at the hall door: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "15:55",
+     "to": "16:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "15:55",
+     "to": "16:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E30",
+   "day": "2026-12-17",
+   "start": "16:00",
+   "end": "17:45",
+   "minutes": 105,
+   "place": "VOL",
+   "matter": "M06",
+   "name": "Ava's volleyball training",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "ends 17:45; Ava rides home in the carpool (agreed Wed)",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "16:00",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "16:00",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L18",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E31",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E32",
+     "from": "16:30",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E33",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E53",
+     "from": "17:38",
+     "to": "17:45",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E31",
+   "day": "2026-12-17",
+   "start": "16:20",
+   "end": "16:25",
+   "minutes": 5,
+   "place": "WRS",
+   "matter": "M05",
+   "name": "Drop Leo at wrestling",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a hand-over at the hall door: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E32",
+   "day": "2026-12-17",
+   "start": "16:30",
+   "end": "18:00",
+   "minutes": 90,
+   "place": "WRS",
+   "matter": "M05",
+   "name": "Leo's wrestling session",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "ends 18:00",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "16:30",
+     "to": "18:00",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "16:30",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:30",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E33",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E53",
+     "from": "17:38",
+     "to": "17:55",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E33",
+   "day": "2026-12-17",
+   "start": "16:35",
+   "end": "17:35",
+   "minutes": 60,
+   "place": "WRS",
+   "matter": "M17",
+   "name": "Final interview — Product Owner (Payments), the best candidate, by video from her parked car",
+   "kind": "meeting",
+   "presence": "Remote",
+   "channels": [
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "note": "took the seminar's slot: Programme B is watched from the recording [A]",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a final hiring interview — judging a candidate in real time: difficult [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E32",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E34",
+   "day": "2026-12-17",
+   "start": "18:00",
+   "end": "18:05",
+   "minutes": 5,
+   "place": "WRS",
+   "matter": "M05",
+   "name": "Collect Leo",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "collecting a child: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "18:00",
+     "to": "18:05",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E35",
+   "day": "2026-12-17",
+   "start": "18:35",
+   "end": "19:15",
+   "minutes": 40,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Dinner, homework, Ava's day",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal",
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "dinner and homework help: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "18:35",
+     "to": "19:15",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E36",
+   "day": "2026-12-17",
+   "start": "20:00",
+   "end": "21:15",
+   "minutes": 75,
+   "place": "DNC",
+   "matter": "M10",
+   "name": "Contemporary dance class",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "ears",
+    "attention"
+   ],
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "learning a contemporary combination to music: difficult [A]; whole-body movement is counted as the manual-spatial response — the model has no locomotion level [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "20:00",
+     "to": "21:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E37",
+   "day": "2026-12-17",
+   "start": "21:55",
+   "end": "22:20",
+   "minutes": 25,
+   "place": "ANY",
+   "matter": "M16",
+   "name": "Story from the shoot + LinkedIn replies",
+   "kind": "personal",
+   "presence": "Compatible",
+   "channels": [
+    "eyes",
+    "hands"
+   ],
+   "note": "on the sofa",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal",
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "picking a picture, typing short replies: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "21:55",
+     "to": "22:20",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E38",
+   "day": "2026-12-18",
+   "start": "06:15",
+   "end": "07:05",
+   "minutes": 50,
+   "place": "GYM",
+   "matter": "M09",
+   "name": "Pilates class",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "attention"
+   ]
+  },
+  {
+   "id": "E39",
+   "day": "2026-12-18",
+   "start": "07:30",
+   "end": "08:00",
+   "minutes": 30,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Breakfast, gifts for the teachers",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice"
+   ]
+  },
+  {
+   "id": "E40",
+   "day": "2026-12-18",
+   "start": "08:05",
+   "end": "08:15",
+   "minutes": 10,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "School drop (last day of term)",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ]
+  },
+  {
+   "id": "E41",
+   "day": "2026-12-18",
+   "start": "08:30",
+   "end": "09:00",
+   "minutes": 30,
+   "place": "CAF",
+   "matter": "M11",
+   "name": "Christmas coffee with the friends",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E42",
+   "day": "2026-12-18",
+   "start": "09:10",
+   "end": "09:35",
+   "minutes": 25,
+   "place": "HOM",
+   "matter": "M15",
+   "name": "Pick 5 of the 12 retouched photos, update the profile",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "hands",
+    "attention"
+   ]
+  },
+  {
+   "id": "E43",
+   "day": "2026-12-18",
+   "start": "09:40",
+   "end": "10:05",
+   "minutes": 25,
+   "place": "ANY",
+   "matter": "M07",
+   "name": "Lawyer: searches ordered, the offer letter approved",
+   "kind": "meeting",
+   "presence": "Remote",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E44",
+   "day": "2026-12-18",
+   "start": "10:30",
+   "end": "11:15",
+   "minutes": 45,
+   "place": "PRP",
+   "matter": "M07",
+   "name": "Second viewing with the surveyor",
+   "kind": "new project",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ]
+  },
+  {
+   "id": "E45",
+   "day": "2026-12-18",
+   "start": "11:50",
+   "end": "13:00",
+   "minutes": 70,
+   "place": "OFC",
+   "matter": "M03",
+   "name": "Christmas town hall — the product year",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "voice",
+    "attention",
+    "body"
+   ]
+  },
+  {
+   "id": "E46",
+   "day": "2026-12-18",
+   "start": "13:00",
+   "end": "13:30",
+   "minutes": 30,
+   "place": "OFC",
+   "matter": "M02",
+   "name": "Team lunch",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice"
+   ]
+  },
+  {
+   "id": "E47",
+   "day": "2026-12-18",
+   "start": "13:35",
+   "end": "14:25",
+   "minutes": 50,
+   "place": "OFC",
+   "matter": "M01",
+   "name": "Board pack: sign off the product section",
+   "kind": "meeting",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "hands",
+    "attention"
+   ]
+  },
+  {
+   "id": "E48",
+   "day": "2026-12-18",
+   "start": "15:15",
+   "end": "15:25",
+   "minutes": 10,
+   "place": "SCH",
+   "matter": "M04",
+   "name": "Pick-up, end of term",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "voice"
+   ]
+  },
+  {
+   "id": "E49",
+   "day": "2026-12-18",
+   "start": "16:00",
+   "end": "17:30",
+   "minutes": 90,
+   "place": "HOM",
+   "matter": "M04",
+   "name": "Afternoon with the children — tree decorations",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "hands",
+    "voice",
+    "eyes"
+   ]
+  },
+  {
+   "id": "E50",
+   "day": "2026-12-18",
+   "start": "19:30",
+   "end": "21:30",
+   "minutes": 120,
+   "place": "RST",
+   "matter": "M12",
+   "name": "Christmas dinner with the girls",
+   "kind": "personal",
+   "presence": "Anchor",
+   "channels": [
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "note": "James is home with the children"
+  },
+  {
+   "id": "E51",
+   "day": "2026-12-18",
+   "start": "22:10",
+   "end": "22:25",
+   "minutes": 15,
+   "place": "ANY",
+   "matter": "M15",
+   "name": "Schedule the LinkedIn post for Monday 08:00",
+   "kind": "personal",
+   "presence": "Compatible",
+   "channels": [
+    "eyes",
+    "hands"
+   ]
+  },
+  {
+   "id": "E52",
+   "day": "2026-12-17",
+   "start": "08:55",
+   "end": "09:15",
+   "minutes": 20,
+   "place": "PR2",
+   "matter": "M07",
+   "name": "House viewing #16 — Highbury Hill, with the estate agent (first slot of the day)",
+   "kind": "new project",
+   "presence": "Anchor",
+   "channels": [
+    "body",
+    "eyes",
+    "ears",
+    "voice",
+    "attention"
+   ],
+   "note": "the agent's 08:55 slot [A]; moved the tyres to 09:25 and the CEO call to 09:30",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual",
+     "auditory"
+    ],
+    "visualChannels": [
+     "focal",
+     "ambient"
+    ],
+    "codes": [
+     "spatial",
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "judging a house to buy while the agent talks — rooms, light, cracks, price: difficult [A]",
+   "overlaps": []
+  },
+  {
+   "id": "E53",
+   "day": "2026-12-17",
+   "start": "17:38",
+   "end": "17:55",
+   "minutes": 17,
+   "place": "WRS",
+   "matter": "M17",
+   "name": "Interview scorecard and the hire / no-hire note to the recruiter",
+   "kind": "work process",
+   "presence": "Anchor",
+   "channels": [
+    "eyes",
+    "hands",
+    "attention"
+   ],
+   "note": "in the car, before collecting Leo",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "focal"
+    ],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "writing the scorecard while the interview is fresh: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "17:38",
+     "to": "17:55",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "17:38",
+     "to": "17:45",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "17:38",
+     "to": "17:45",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E32",
+     "from": "17:38",
+     "to": "17:55",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E54",
+   "day": "2026-12-17",
+   "start": "10:30",
+   "end": "12:30",
+   "minutes": 120,
+   "place": "HOM",
+   "matter": "M18",
+   "name": "Furniture repairer fixes the bedroom wardrobe door (Grandma lets him in)",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "runs without Claire",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "L12",
+     "from": "10:30",
+     "to": "10:31",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E23",
+     "from": "10:45",
+     "to": "11:45",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E24",
+     "from": "11:50",
+     "to": "12:10",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L13",
+     "from": "12:10",
+     "to": "12:24",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E55",
+   "parentEvent": "E54",
+   "day": "2026-12-17",
+   "start": "10:12",
+   "end": "10:15",
+   "minutes": 3,
+   "place": "TYR",
+   "matter": "M18",
+   "name": "Call Mum: the repairer comes at 10:30",
+   "kind": "personal",
+   "presence": "Remote",
+   "channels": [
+    "ears",
+    "voice"
+   ],
+   "note": "from the tyre-centre lounge; the CEO call ended 10:10",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory"
+    ],
+    "visualChannels": [],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a three-minute logistics call to her mother: easy [A]",
+   "overlaps": [
+    {
+     "with": "E21",
+     "from": "10:12",
+     "to": "10:15",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E56",
+   "day": "2026-12-17",
+   "start": "14:45",
+   "end": "17:45",
+   "minutes": 180,
+   "place": "HOM",
+   "matter": "M19",
+   "name": "House cleaning (Grandma lets the cleaners in)",
+   "kind": "personal",
+   "presence": "Auto",
+   "channels": [],
+   "note": "runs without Claire",
+   "resources": {
+    "stages": [],
+    "modalities": [],
+    "visualChannels": [],
+    "codes": [],
+    "responses": []
+   },
+   "demand": 0,
+   "demandWhy": "runs without her: none of her resources (Wickens 2008, p. 452: an automated task has D = 0)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "14:45",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L15",
+     "from": "14:45",
+     "to": "15:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L16",
+     "from": "15:05",
+     "to": "15:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E28",
+     "from": "15:30",
+     "to": "15:40",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L17",
+     "from": "15:40",
+     "to": "15:47",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E29",
+     "from": "15:55",
+     "to": "16:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:00",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L18",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E31",
+     "from": "16:20",
+     "to": "16:25",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E32",
+     "from": "16:30",
+     "to": "17:45",
+     "demand": 0,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 0,
+     "verdict": "allow",
+     "why": "total 0 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E33",
+     "from": "16:35",
+     "to": "17:35",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E53",
+     "from": "17:38",
+     "to": "17:45",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "E57",
+   "parentEvent": "E56",
+   "day": "2026-12-17",
+   "start": "14:32",
+   "end": "14:35",
+   "minutes": 3,
+   "place": "ANY",
+   "matter": "M19",
+   "name": "Call Mum: the cleaners come at 14:45",
+   "kind": "personal",
+   "presence": "Remote",
+   "channels": [
+    "ears",
+    "voice"
+   ],
+   "note": "seated on the 243 bus, law firm → office",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "auditory"
+    ],
+    "visualChannels": [],
+    "codes": [
+     "verbal"
+    ],
+    "responses": [
+     "vocal"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a three-minute logistics call to her mother: easy [A]",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "14:32",
+     "to": "14:35",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "L15",
+     "from": "14:32",
+     "to": "14:35",
+     "demand": 2,
+     "conflict": 1,
+     "conflictByDimension": {
+      "stages": 1,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 3,
+     "verdict": "allow",
+     "why": "total 3 ≤ 3 [A threshold]"
+    }
+   ]
+  }
+ ],
+ "legs": [
+  {
+   "id": "L01",
+   "day": "2026-12-16",
+   "from": "HOM",
+   "to": "GYM",
+   "mode": "cycle",
+   "depart": "06:00",
+   "minutes": 6,
+   "arrive": "06:06",
+   "slack": 9,
+   "route": "cycle 6m (ride 6m, arrive 06:06)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5385,-0.103?date=20261216&time=0600&timeIs=Departing&mode=cycle",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L02",
+   "day": "2026-12-16",
+   "from": "GYM",
+   "to": "HOM",
+   "mode": "cycle",
+   "depart": "07:10",
+   "minutes": 6,
+   "arrive": "07:16",
+   "slack": 9,
+   "route": "cycle 6m (ride 6m, arrive 07:16)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5385,-0.103/to/51.5525,-0.0985?date=20261216&time=0710&timeIs=Departing&mode=cycle",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L03",
+   "day": "2026-12-16",
+   "from": "HOM",
+   "to": "SCH",
+   "mode": "walk",
+   "depart": "08:00",
+   "minutes": 5,
+   "arrive": "08:05",
+   "slack": 0,
+   "route": "walking 5m (ride 5m, arrive 08:05)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5495,-0.101?date=20261216&time=0800&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "note": "with the children"
+  },
+  {
+   "id": "L04",
+   "day": "2026-12-16",
+   "from": "SCH",
+   "to": "CAF",
+   "mode": "walk",
+   "depart": "08:15",
+   "minutes": 10,
+   "arrive": "08:25",
+   "slack": 5,
+   "route": "walking 10m (ride 10m, arrive 08:25)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5495,-0.101/to/51.556,-0.0975?date=20261216&time=0815&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L05",
+   "day": "2026-12-16",
+   "from": "CAF",
+   "to": "OFC",
+   "mode": "public",
+   "depart": "09:00",
+   "minutes": 28,
+   "arrive": "09:28",
+   "slack": 7,
+   "route": "walking 13m → national-rail Great Northern 7m → walking 8m (ride 28m, arrive 09:28)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.556,-0.0975/to/51.526,-0.0855?date=20261216&time=0900&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L06",
+   "day": "2026-12-16",
+   "from": "OFC",
+   "to": "PRP",
+   "mode": "public",
+   "depart": "12:55",
+   "minutes": 34,
+   "arrive": "13:29",
+   "slack": 1,
+   "route": "walking 8m → national-rail Great Northern 3m → bus 73 11m → walking 3m (ride 34m, arrive 13:29)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.526,-0.0855/to/51.561,-0.085?date=20261216&time=1255&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L07",
+   "day": "2026-12-16",
+   "from": "PRP",
+   "to": "OFC",
+   "mode": "public",
+   "depart": "14:10",
+   "minutes": 35,
+   "arrive": "14:45",
+   "slack": 5,
+   "route": "walking 3m → bus 73 13m → bus 21 9m → walking 5m (ride 34m, arrive 14:45)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.561,-0.085/to/51.526,-0.0855?date=20261216&time=1410&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L08",
+   "day": "2026-12-16",
+   "from": "OFC",
+   "to": "HOM",
+   "mode": "public",
+   "depart": "16:55",
+   "minutes": 27,
+   "arrive": "17:22",
+   "slack": 53,
+   "route": "walking 8m → national-rail Great Northern 7m → walking 10m (ride 25m, arrive 17:22)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.526,-0.0855/to/51.5525,-0.0985?date=20261216&time=1655&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L09",
+   "day": "2026-12-17",
+   "from": "HOM",
+   "to": "SCH",
+   "mode": "car",
+   "depart": "07:45",
+   "minutes": 2,
+   "arrive": "07:47",
+   "slack": 13,
+   "route": "0.6 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.0985,51.5525;-0.101,51.5495?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "note": "with the children — the car goes to the tyre centre after",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a short drive in quiet N5 streets: easy [A]; lane keeping is ambient, hazards and signs focal (2008, pp. 450, 452)",
+   "overlaps": []
+  },
+  {
+   "id": "L10",
+   "day": "2026-12-17",
+   "from": "SCH",
+   "to": "CAF",
+   "mode": "car",
+   "depart": "08:10",
+   "minutes": 3,
+   "arrive": "08:13",
+   "slack": 2,
+   "route": "1.0 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.101,51.5495;-0.0975,51.556?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a short drive in quiet N5 streets: easy [A]; lane keeping is ambient, hazards and signs focal (2008, pp. 450, 452)",
+   "overlaps": []
+  },
+  {
+   "id": "L11",
+   "day": "2026-12-17",
+   "from": "CAF",
+   "to": "PR2",
+   "mode": "car",
+   "depart": "08:50",
+   "minutes": 1,
+   "arrive": "08:51",
+   "slack": 4,
+   "route": "0.4 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.0975,51.556;-0.103,51.5565?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a short drive in quiet N5 streets: easy [A]; lane keeping is ambient, hazards and signs focal (2008, pp. 450, 452)",
+   "overlaps": []
+  },
+  {
+   "id": "L12",
+   "day": "2026-12-17",
+   "from": "TYR",
+   "to": "OFC",
+   "mode": "car",
+   "depart": "10:20",
+   "minutes": 11,
+   "arrive": "10:31",
+   "slack": 14,
+   "route": "4.0 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.113,51.553;-0.0855,51.526?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a London drive in school-run or city traffic: difficult [A]; traffic raises driving demand (2008, p. 452)",
+   "overlaps": [
+    {
+     "with": "E54",
+     "from": "10:30",
+     "to": "10:31",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L13",
+   "day": "2026-12-17",
+   "from": "OFC",
+   "to": "PHO",
+   "mode": "public",
+   "depart": "12:10",
+   "minutes": 14,
+   "arrive": "12:24",
+   "slack": 6,
+   "route": "walking 1m → bus 243 7m → walking 5m (ride 13m, arrive 12:24)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.526,-0.0855/to/51.5228,-0.104?date=20261217&time=1210&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "walking to and from stops and riding a bus or tube: easy [A]; walking is ambient vision (2008, p. 450); seated riding itself takes almost nothing",
+   "overlaps": [
+    {
+     "with": "E54",
+     "from": "12:10",
+     "to": "12:24",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L14",
+   "day": "2026-12-17",
+   "from": "PHO",
+   "to": "LAW",
+   "mode": "public",
+   "depart": "13:25",
+   "minutes": 23,
+   "arrive": "13:48",
+   "slack": 2,
+   "route": "walking 4m → bus 243 12m → walking 5m (ride 21m, arrive 13:48)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5228,-0.104/to/51.516,-0.117?date=20261217&time=1325&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "walking to and from stops and riding a bus or tube: easy [A]; walking is ambient vision (2008, p. 450); seated riding itself takes almost nothing",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "13:25",
+     "to": "13:48",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L15",
+   "day": "2026-12-17",
+   "from": "LAW",
+   "to": "OFC",
+   "mode": "public",
+   "depart": "14:25",
+   "minutes": 35,
+   "arrive": "15:00",
+   "slack": 5,
+   "route": "walking 7m → bus 243 19m → walking 4m (ride 30m, arrive 15:00)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.516,-0.117/to/51.526,-0.0855?date=20261217&time=1425&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "note": "back to the car",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "walking to and from stops and riding a bus or tube: easy [A]; walking is ambient vision (2008, p. 450); seated riding itself takes almost nothing",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "14:25",
+     "to": "15:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E57",
+     "from": "14:32",
+     "to": "14:35",
+     "demand": 2,
+     "conflict": 1,
+     "conflictByDimension": {
+      "stages": 1,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 3,
+     "verdict": "allow",
+     "why": "total 3 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "14:45",
+     "to": "15:00",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L16",
+   "day": "2026-12-17",
+   "from": "OFC",
+   "to": "SCH",
+   "mode": "car",
+   "depart": "15:05",
+   "minutes": 10,
+   "arrive": "15:15",
+   "slack": 15,
+   "route": "3.8 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.0855,51.526;-0.101,51.5495?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a London drive in school-run or city traffic: difficult [A]; traffic raises driving demand (2008, p. 452)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "15:05",
+     "to": "15:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "15:05",
+     "to": "15:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L17",
+   "day": "2026-12-17",
+   "from": "SCH",
+   "to": "VOL",
+   "mode": "car",
+   "depart": "15:40",
+   "minutes": 7,
+   "arrive": "15:47",
+   "slack": 8,
+   "route": "2.9 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.101,51.5495;-0.111,51.5605?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "note": "both children in the car",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a London drive in school-run or city traffic: difficult [A]; traffic raises driving demand (2008, p. 452)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "15:40",
+     "to": "15:47",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "15:40",
+     "to": "15:47",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "talk with the children (inside the leg)",
+     "from": "15:40",
+     "to": "15:47",
+     "demand": 3,
+     "conflict": 1,
+     "conflictByDimension": {
+      "stages": 1,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 4,
+     "verdict": "warn",
+     "why": "a conversation while driving: the model scores it moderate, but allocation fails in practice — the cell-phone example, 2008, p. 453 [A rule]"
+    }
+   ]
+  },
+  {
+   "id": "L18",
+   "day": "2026-12-17",
+   "from": "VOL",
+   "to": "WRS",
+   "mode": "car",
+   "depart": "16:00",
+   "minutes": 13,
+   "arrive": "16:13",
+   "slack": 7,
+   "route": "5.0 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.111,51.5605;-0.095,51.5265?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "note": "Leo in the car",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a London drive in school-run or city traffic: difficult [A]; traffic raises driving demand (2008, p. 452)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E56",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "E30",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "talk with the children (inside the leg)",
+     "from": "16:00",
+     "to": "16:13",
+     "demand": 3,
+     "conflict": 1,
+     "conflictByDimension": {
+      "stages": 1,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 4,
+     "verdict": "warn",
+     "why": "a conversation while driving: the model scores it moderate, but allocation fails in practice — the cell-phone example, 2008, p. 453 [A rule]"
+    }
+   ]
+  },
+  {
+   "id": "L19",
+   "day": "2026-12-17",
+   "from": "WRS",
+   "to": "HOM",
+   "mode": "car",
+   "depart": "18:05",
+   "minutes": 10,
+   "arrive": "18:15",
+   "slack": 20,
+   "route": "4.0 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.095,51.5265;-0.0985,51.5525?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "note": "Leo in the car",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 2,
+   "demandWhy": "a London drive in school-run or city traffic: difficult [A]; traffic raises driving demand (2008, p. 452)",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "18:05",
+     "to": "18:15",
+     "demand": 2,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 2,
+     "verdict": "allow",
+     "why": "total 2 ≤ 3 [A threshold]"
+    },
+    {
+     "with": "talk with the children (inside the leg)",
+     "from": "18:05",
+     "to": "18:15",
+     "demand": 3,
+     "conflict": 1,
+     "conflictByDimension": {
+      "stages": 1,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 4,
+     "verdict": "warn",
+     "why": "a conversation while driving: the model scores it moderate, but allocation fails in practice — the cell-phone example, 2008, p. 453 [A rule]"
+    }
+   ]
+  },
+  {
+   "id": "L20",
+   "day": "2026-12-17",
+   "from": "HOM",
+   "to": "DNC",
+   "mode": "public",
+   "depart": "19:18",
+   "minutes": 39,
+   "arrive": "19:57",
+   "slack": 3,
+   "route": "walking 3m → bus 4 5m → tube Piccadilly 13m → walking 9m (ride 36m, arrive 19:57)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5148,-0.1235?date=20261217&time=1918&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "walking to and from stops and riding a bus or tube: easy [A]; walking is ambient vision (2008, p. 450); seated riding itself takes almost nothing",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "19:18",
+     "to": "19:57",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L21",
+   "day": "2026-12-17",
+   "from": "DNC",
+   "to": "HOM",
+   "mode": "public",
+   "depart": "21:15",
+   "minutes": 36,
+   "arrive": "21:51",
+   "slack": null,
+   "route": "walking 8m → bus 19 22m → walking 4m (ride 34m, arrive 21:51)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5148,-0.1235/to/51.5525,-0.0985?date=20261217&time=2115&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "walking to and from stops and riding a bus or tube: easy [A]; walking is ambient vision (2008, p. 450); seated riding itself takes almost nothing",
+   "overlaps": [
+    {
+     "with": "E26",
+     "from": "21:15",
+     "to": "21:51",
+     "demand": 1,
+     "conflict": 0,
+     "conflictByDimension": {
+      "stages": 0,
+      "modalities": 0,
+      "visualChannels": 0,
+      "codes": 0
+     },
+     "total": 1,
+     "verdict": "allow",
+     "why": "total 1 ≤ 3 [A threshold]"
+    }
+   ]
+  },
+  {
+   "id": "L22",
+   "day": "2026-12-18",
+   "from": "HOM",
+   "to": "GYM",
+   "mode": "cycle",
+   "depart": "06:00",
+   "minutes": 6,
+   "arrive": "06:06",
+   "slack": 9,
+   "route": "cycle 6m (ride 6m, arrive 06:06)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5385,-0.103?date=20261218&time=0600&timeIs=Departing&mode=cycle",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L23",
+   "day": "2026-12-18",
+   "from": "GYM",
+   "to": "HOM",
+   "mode": "cycle",
+   "depart": "07:05",
+   "minutes": 6,
+   "arrive": "07:11",
+   "slack": 19,
+   "route": "cycle 6m (ride 6m, arrive 07:11)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5385,-0.103/to/51.5525,-0.0985?date=20261218&time=0705&timeIs=Departing&mode=cycle",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L24",
+   "day": "2026-12-18",
+   "from": "HOM",
+   "to": "SCH",
+   "mode": "walk",
+   "depart": "08:00",
+   "minutes": 5,
+   "arrive": "08:05",
+   "slack": 0,
+   "route": "walking 5m (ride 5m, arrive 08:05)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5495,-0.101?date=20261218&time=0800&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "note": "with the children"
+  },
+  {
+   "id": "L25",
+   "day": "2026-12-18",
+   "from": "SCH",
+   "to": "CAF",
+   "mode": "walk",
+   "depart": "08:15",
+   "minutes": 10,
+   "arrive": "08:25",
+   "slack": 5,
+   "route": "walking 10m (ride 10m, arrive 08:25)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5495,-0.101/to/51.556,-0.0975?date=20261218&time=0815&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L26",
+   "day": "2026-12-18",
+   "from": "CAF",
+   "to": "HOM",
+   "mode": "walk",
+   "depart": "09:00",
+   "minutes": 5,
+   "arrive": "09:05",
+   "slack": 5,
+   "route": "walking 5m (ride 5m, arrive 09:05)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.556,-0.0975/to/51.5525,-0.0985?date=20261218&time=0900&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L27",
+   "day": "2026-12-18",
+   "from": "HOM",
+   "to": "PRP",
+   "mode": "public",
+   "depart": "10:05",
+   "minutes": 20,
+   "arrive": "10:25",
+   "slack": 5,
+   "route": "walking 11m → bus 393 5m → walking 2m (ride 18m, arrive 10:25)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.561,-0.085?date=20261218&time=1005&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L28",
+   "day": "2026-12-18",
+   "from": "PRP",
+   "to": "OFC",
+   "mode": "public",
+   "depart": "11:15",
+   "minutes": 32,
+   "arrive": "11:47",
+   "slack": 3,
+   "route": "walking 3m → bus 476 5m → walking 2m → bus 141 15m → walking 5m (ride 31m, arrive 11:47)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.561,-0.085/to/51.526,-0.0855?date=20261218&time=1115&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L29",
+   "day": "2026-12-18",
+   "from": "OFC",
+   "to": "SCH",
+   "mode": "public",
+   "depart": "14:30",
+   "minutes": 29,
+   "arrive": "14:59",
+   "slack": 16,
+   "route": "walking 8m → national-rail Great Northern 5m → walking 12m (ride 25m, arrive 14:59)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.526,-0.0855/to/51.5495,-0.101?date=20261218&time=1430&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L30",
+   "day": "2026-12-18",
+   "from": "SCH",
+   "to": "HOM",
+   "mode": "walk",
+   "depart": "15:25",
+   "minutes": 5,
+   "arrive": "15:30",
+   "slack": 30,
+   "route": "walking 5m (ride 5m, arrive 15:30)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5495,-0.101/to/51.5525,-0.0985?date=20261218&time=1525&timeIs=Departing&mode=walking",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour",
+   "note": "with the children"
+  },
+  {
+   "id": "L31",
+   "day": "2026-12-18",
+   "from": "HOM",
+   "to": "RST",
+   "mode": "public",
+   "depart": "18:55",
+   "minutes": 32,
+   "arrive": "19:27",
+   "slack": 3,
+   "route": "walking 10m → national-rail Great Northern 1m → tube Victoria 3m → walking 13m (ride 32m, arrive 19:27)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5525,-0.0985/to/51.5352,-0.1255?date=20261218&time=1855&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L32",
+   "day": "2026-12-18",
+   "from": "RST",
+   "to": "HOM",
+   "mode": "public",
+   "depart": "21:35",
+   "minutes": 31,
+   "arrive": "22:06",
+   "slack": null,
+   "route": "walking 3m → bus 63 3m → tube Victoria 3m → national-rail Great Northern 2m → walking 10m (ride 29m, arrive 22:06)",
+   "source": "https://api.tfl.gov.uk/Journey/JourneyResults/51.5352,-0.1255/to/51.5525,-0.0985?date=20261218&time=2135&timeIs=Departing",
+   "sourceKind": "TfL Unified API Journey Planner, that date and hour"
+  },
+  {
+   "id": "L33",
+   "day": "2026-12-17",
+   "from": "PR2",
+   "to": "TYR",
+   "mode": "car",
+   "depart": "09:15",
+   "minutes": 8,
+   "arrive": "09:23",
+   "slack": 7,
+   "route": "2.8 km, free-flow (no traffic)",
+   "source": "https://router.project-osrm.org/route/v1/driving/-0.103,51.5565;-0.113,51.553?overview=false",
+   "sourceKind": "OSRM demo router, free-flow — a lower bound, no traffic",
+   "resources": {
+    "stages": [
+     "perception-cognition",
+     "responding"
+    ],
+    "modalities": [
+     "visual"
+    ],
+    "visualChannels": [
+     "ambient",
+     "focal"
+    ],
+    "codes": [
+     "spatial"
+    ],
+    "responses": [
+     "manual"
+    ]
+   },
+   "demand": 1,
+   "demandWhy": "a short drive in quiet N5 streets: easy [A]; lane keeping is ambient, hazards and signs focal (2008, pp. 450, 452)",
+   "overlaps": []
+  }
+ ],
+ "processes": [
+  {
+   "matter": "M02",
+   "name": "Production deployments of the product teams",
+   "counts": {
+    "2026-12-16": 17,
+    "2026-12-17": 21,
+    "2026-12-18": 6
+   },
+   "examples": [
+    "fraud-score model v14 rolled to 25%",
+    "card-freeze flow fix",
+    "Friday change freeze from 12:00"
+   ]
+  },
+  {
+   "matter": "M01",
+   "name": "A/B test «checkout v3» collecting sessions",
+   "counts": {
+    "2026-12-16": 41000,
+    "2026-12-17": 46000,
+    "2026-12-18": 52000
+   },
+   "examples": [
+    "significance reached Thu 23:10, auto-report to her inbox"
+   ]
+  },
+  {
+   "matter": "M02",
+   "name": "Support tickets auto-triaged to product squads",
+   "counts": {
+    "2026-12-16": 312,
+    "2026-12-17": 287,
+    "2026-12-18": 199
+   },
+   "examples": [
+    "9 escalated as product bugs"
+   ]
+  },
+  {
+   "matter": "M01",
+   "name": "Board pack assembled by the Chief of Staff",
+   "counts": {
+    "2026-12-16": 1,
+    "2026-12-17": 1,
+    "2026-12-18": 1
+   },
+   "examples": [
+    "finance section merged Thu",
+    "product section waits for her Fri sign-off"
+   ]
+  },
+  {
+   "matter": "M07",
+   "name": "Conveyancing searches by the law firm",
+   "counts": {
+    "2026-12-18": 3
+   },
+   "examples": [
+    "local authority",
+    "drainage",
+    "environmental — ordered Fri, results in 2–3 weeks"
+   ]
+  },
+  {
+   "matter": "M15",
+   "name": "Photo retouching by the photographer",
+   "counts": {
+    "2026-12-17": 12
+   },
+   "examples": [
+    "delivered Fri 07:40 as a private gallery link"
+   ]
+  },
+  {
+   "matter": "M16",
+   "name": "Scheduled social posts and newsletter automations",
+   "counts": {
+    "2026-12-16": 2,
+    "2026-12-17": 1,
+    "2026-12-18": 2
+   },
+   "examples": [
+    "Wed: a team-hiring post",
+    "Fri: a year-in-product carousel"
+   ]
+  },
+  {
+   "matter": "M04",
+   "name": "Household: grocery delivery and the school's payments",
+   "counts": {
+    "2026-12-17": 1,
+    "2026-12-18": 2
+   },
+   "examples": [
+    "Thu 19:00–20:00 grocery slot (James at home from 19:15 — assumption)",
+    "Fri: club fees for January paid by standing order"
+   ]
+  }
+ ],
+ "houseSearch": {
+  "matter": "M07",
+  "started": "2026-11-02",
+  "budget": "about £1.6m [A]",
+  "brief": "4 bedrooms, a garden, 15 minutes from the children's school, an easy run to Old Street [A]",
+  "viewings": [
+   {
+    "n": 1,
+    "date": "2026-11-04",
+    "area": "Canonbury, N1",
+    "outcome": "too small a garden"
+   },
+   {
+    "n": 2,
+    "date": "2026-11-06",
+    "area": "Highbury, N5",
+    "outcome": "on a bus route, noisy"
+   },
+   {
+    "n": 3,
+    "date": "2026-11-10",
+    "area": "Stoke Newington, N16",
+    "outcome": "needs full renovation"
+   },
+   {
+    "n": 4,
+    "date": "2026-11-12",
+    "area": "De Beauvoir, N1",
+    "outcome": "liked; under offer next day"
+   },
+   {
+    "n": 5,
+    "date": "2026-11-14",
+    "area": "Crouch End, N8",
+    "outcome": "too far from school"
+   },
+   {
+    "n": 6,
+    "date": "2026-11-17",
+    "area": "Highbury, N5",
+    "outcome": "dark rear rooms"
+   },
+   {
+    "n": 7,
+    "date": "2026-11-20",
+    "area": "Canonbury, N1",
+    "outcome": "over budget"
+   },
+   {
+    "n": 8,
+    "date": "2026-11-24",
+    "area": "Stoke Newington, N16",
+    "outcome": "short lease"
+   },
+   {
+    "n": 9,
+    "date": "2026-11-26",
+    "area": "Islington, N1",
+    "outcome": "no parking"
+   },
+   {
+    "n": 10,
+    "date": "2026-11-28",
+    "area": "Highbury, N5",
+    "outcome": "subsidence history"
+   },
+   {
+    "n": 11,
+    "date": "2026-12-02",
+    "area": "Stroud Green, N4",
+    "outcome": "liked; school catchment unclear"
+   },
+   {
+    "n": 12,
+    "date": "2026-12-05",
+    "area": "Canonbury, N1",
+    "outcome": "liked by James; too small"
+   },
+   {
+    "n": 13,
+    "date": "2026-12-09",
+    "area": "Stoke Newington, N16",
+    "outcome": "second look — rejected"
+   },
+   {
+    "n": 14,
+    "date": "2026-12-11",
+    "area": "Highbury, N5",
+    "outcome": "railway behind the garden"
+   },
+   {
+    "n": 15,
+    "date": "2026-12-16",
+    "area": "Stoke Newington, N16 (Albion Road)",
+    "outcome": "the one: offer being prepared (viewing #15)"
+   },
+   {
+    "n": 16,
+    "date": "2026-12-17",
+    "area": "Highbury Hill, N5",
+    "outcome": "a back-up option, 7 min from school (viewing #16)"
+   },
+   {
+    "n": 17,
+    "date": "2026-12-18",
+    "area": "Stoke Newington, N16 (Albion Road)",
+    "outcome": "second viewing with the surveyor (#17)"
+   }
+  ]
+ },
+ "hiring": {
+  "matter": "M17",
+  "role": "Product Owner, Payments (Northwind Pay) [A]",
+  "stages": [
+   {
+    "date": "2026-10-19",
+    "step": "vacancy published on LinkedIn and the careers page"
+   },
+   {
+    "date": "2026-10-19/2026-11-09",
+    "step": "applications received",
+    "count": 214
+   },
+   {
+    "date": "2026-11-02/2026-11-13",
+    "step": "recruiter screening calls",
+    "count": 38
+   },
+   {
+    "date": "2026-11-16/2026-11-20",
+    "step": "hiring-manager calls with the Head of Product, Payments",
+    "count": 12
+   },
+   {
+    "date": "2026-11-24/2026-11-27",
+    "step": "round 1 — a product case (take-home + 60-min review)",
+    "count": 6
+   },
+   {
+    "date": "2026-12-08/2026-12-10",
+    "step": "round 2 — panel with engineering and design leads, in the office",
+    "count": 3
+   },
+   {
+    "date": "2026-12-17",
+    "step": "final — 60 min with Claire as CPO, by video",
+    "count": 1
+   },
+   {
+    "date": "2026-12-18",
+    "step": "offer decision planned (after her scorecard)",
+    "count": null
+   }
+  ],
+  "candidate": "candidate R. — fictional; eight years in payments product, led a card-issuing launch [A]"
+ },
+ "counts": [
+  {
+   "day": "2026-12-16",
+   "events": 16,
+   "activitiesInside": 0,
+   "meetings": 4,
+   "newProject": 1,
+   "workProcesses": 0,
+   "auto": 1,
+   "legs": 8,
+   "places": 6,
+   "matters": 9,
+   "backgroundRuns": 332
+  },
+  {
+   "day": "2026-12-17",
+   "events": 25,
+   "activitiesInside": 2,
+   "meetings": 5,
+   "newProject": 2,
+   "workProcesses": 2,
+   "auto": 6,
+   "legs": 14,
+   "places": 11,
+   "matters": 15,
+   "backgroundRuns": 323
+  },
+  {
+   "day": "2026-12-18",
+   "events": 14,
+   "activitiesInside": 0,
+   "meetings": 3,
+   "newProject": 1,
+   "workProcesses": 0,
+   "auto": 0,
+   "legs": 11,
+   "places": 7,
+   "matters": 9,
+   "backgroundRuns": 213
+  }
+ ],
+ "multipleResources": {
+  "model": "Wickens 2008, Human Factors 50(3):449-455 — total = demand (0/1/2 per task) + conflict (shared levels on 4 dimensions, 0-4); 0-8 (pp. 451-452). Wickens 2002 not read (no access).",
+  "dimensions": {
+   "stages": [
+    "perception-cognition",
+    "responding"
+   ],
+   "modalities": [
+    "visual",
+    "auditory"
+   ],
+   "visualChannels": [
+    "focal",
+    "ambient"
+   ],
+   "codes": [
+    "spatial",
+    "verbal"
+   ],
+   "responses": {
+    "manual": "spatial",
+    "vocal": "verbal"
+   }
+  },
+  "thresholds": {
+   "allow": "total <= 3",
+   "warn": "4-5",
+   "forbid": ">= 6",
+   "rules": [
+    "two conversations at once -> forbid",
+    "focal-visual task while driving -> forbid",
+    "conversation while driving -> at least warn"
+   ],
+   "assumption": true
+  },
+  "scope": "Thursday 2026-12-17 only",
+  "hiddenPairs": [
+   {
+    "leg": "L17",
+    "with": "children talking",
+    "demand": 3,
+    "conflict": 1,
+    "total": 4,
+    "verdict": "warn"
+   },
+   {
+    "leg": "L18",
+    "with": "children talking",
+    "demand": 3,
+    "conflict": 1,
+    "total": 4,
+    "verdict": "warn"
+   },
+   {
+    "leg": "L19",
+    "with": "children talking",
+    "demand": 3,
+    "conflict": 1,
+    "total": 4,
+    "verdict": "warn"
+   }
+  ],
+  "candidates": [
+   {
+    "name": "a work call while driving in London traffic",
+    "demand": 4,
+    "conflict": 1,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 5,
+    "verdict": "warn",
+    "why": "a conversation while driving: the model scores it moderate, but allocation fails in practice — the cell-phone example, 2008, p. 453 [A rule]"
+   },
+   {
+    "name": "a podcast while driving",
+    "demand": 2,
+    "conflict": 1,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 3,
+    "verdict": "allow",
+    "why": "total 3 ≤ 3 [A threshold]"
+   },
+   {
+    "name": "a podcast while driving in heavy traffic",
+    "demand": 3,
+    "conflict": 1,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 4,
+    "verdict": "warn",
+    "why": "total 4 in 4–5 [A threshold]"
+   },
+   {
+    "name": "reading LinkedIn while driving",
+    "demand": 2,
+    "conflict": 4,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 1,
+     "visualChannels": 1,
+     "codes": 1
+    },
+    "total": 6,
+    "verdict": "forbid",
+    "why": "a focal-visual task while driving takes the eyes off the road (in-vehicle head-down tasks, 2008, p. 452) [A rule]"
+   },
+   {
+    "name": "reading and replying while seated on the bus",
+    "demand": 1,
+    "conflict": 0,
+    "conflictByDimension": {
+     "stages": 0,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 1,
+    "verdict": "allow",
+    "why": "total 1 ≤ 3 [A threshold]"
+   },
+   {
+    "name": "an audio module while walking",
+    "demand": 2,
+    "conflict": 1,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 3,
+    "verdict": "allow",
+    "why": "total 3 ≤ 3 [A threshold]"
+   },
+   {
+    "name": "a phone call while walking",
+    "demand": 3,
+    "conflict": 1,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 0,
+     "visualChannels": 0,
+     "codes": 0
+    },
+    "total": 4,
+    "verdict": "warn",
+    "why": "total 4 in 4–5 [A threshold]"
+   },
+   {
+    "name": "the CEO call during the 1:1 (two conversations)",
+    "demand": 3,
+    "conflict": 4,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 1,
+     "visualChannels": 1,
+     "codes": 1
+    },
+    "total": 7,
+    "verdict": "forbid",
+    "why": "two conversations need one voice at once [A rule]"
+   },
+   {
+    "name": "the live seminar while driving Leo",
+    "demand": 4,
+    "conflict": 4,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 1,
+     "visualChannels": 1,
+     "codes": 1
+    },
+    "total": 8,
+    "verdict": "forbid",
+    "why": "a focal-visual task while driving takes the eyes off the road (in-vehicle head-down tasks, 2008, p. 452) [A rule]"
+   },
+   {
+    "name": "the final interview during the live seminar (the original plan)",
+    "demand": 4,
+    "conflict": 4,
+    "conflictByDimension": {
+     "stages": 1,
+     "modalities": 1,
+     "visualChannels": 1,
+     "codes": 1
+    },
+    "total": 8,
+    "verdict": "forbid",
+    "why": "total 8 ≥ 6 [A threshold]"
+   }
+  ]
+ }
+}

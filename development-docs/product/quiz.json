@@ -51,6 +51,21 @@
       "id": "Q-06",
       "text": "How is the score of a plan weighted — travel, waiting, interference, switching, lateness — and does the person tune the weights?",
       "about": []
+    },
+    {
+      "id": "Q-07",
+      "text": "Stage 1 storage and engine: a plain STN and interval check in code over the node's data store, or PostgreSQL tstzrange + EXCLUDE as in the research?",
+      "about": []
+    },
+    {
+      "id": "Q-08",
+      "text": "The default buffer added to travel time (the research uses 10 minutes) — one for all, per place, or per matter?",
+      "about": []
+    },
+    {
+      "id": "Q-09",
+      "text": "Which views ship in stage 1 — the clusters view only, or also naive, by matters and by zones?",
+      "about": []
     }
   ],
   "notNow": [
@@ -72,7 +87,7 @@
       "n": 1,
       "name": "The thread and the conflicts of one day",
       "works": "Given a day of activities (windows, durations, places, presence kinds, resource profiles, the people and tools they need) and a travel matrix, it draws the Marey thread with slack and deficit on every trip and finds every conflict of time, travel and resources, by code, no model.",
-      "ready": "Every conflict of a sample day is found by code and drawn on the thread; a day with no conflict shows none (negative control).",
+      "ready": "Every conflict of a sample day is found by code and drawn on the thread; a day with no conflict shows none (negative control). The sample day is Thursday 17 Dec 2026 of the landing scenario (development-docs/pre-steps/17-12-2026_23-09-39-claire-timeline.json): the code must find conflict C1 (the lawyer at 14:05 against the 15:30 school gate) and C2 (two clubs ending 15 minutes and 5 km apart) when the agreed fixes are undone.",
       "items": [],
       "status": "draft"
     },
@@ -131,6 +146,16 @@
       "date": "2026-12-17",
       "said": "(kept in study/)",
       "gist": "Grouping is the main job: matters, people and tools into the fewest trips and the most parallel time, by Wickens; the Marey thread is the axis it is seen and regrouped on; the plan is a proposal from its own calculations, the person may pull matters even from another day into one group and lock what must stay alone."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(the person's words are kept in study/, outside git — this repository is public)",
+      "gist": "Places are lanes with codes; online (ANY) is a compatibility, not a place."
+    },
+    {
+      "date": "2026-12-17",
+      "said": "(the person's words are kept in study/, outside git — this repository is public)",
+      "gist": "A matter may be split across places (1/2, 2/2) and a repeating one is marked ↻ on the thread."
     }
   ]
 }

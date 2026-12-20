@@ -1,5 +1,6 @@
-// node scripts/public-face.test.mjs — core step 925 (Roma, Telegram 4442, 4443, 2026-12-07): a native element's public page has no
-// header, no sign-in and no project footer — only the Fractera mark; the protected and guest layers keep the full shell.
+// node scripts/public-face.test.mjs — core step 925 (Roma, Telegram 4442, 4443, 2026-12-07): a native element's public page never signs
+// anyone in. Step 988-fin (Roma, Telegram 3035, 2026-12-19): this element's public face carries the header and footer of
+// projects.fractera.ai again, with no account; the protected and guest layers keep the full shell.
 // Read as text (layouts are server files of Next); a negative control for each rule.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -21,9 +22,14 @@ t('the language layout draws neither the header nor the footer', () => {
   assert.doesNotMatch(root, /<TopMenu\b/)
   assert.doesNotMatch(root, /<FooterMenu\b/)
 })
-t('the public layer: no header, no account, the bare footer (the Fractera mark) only', () => {
-  assert.doesNotMatch(pub, /<TopMenu\b|AccountButton|ProjectHeader/)
-  assert.match(pub, /<FooterMenu lang=\{lang\} bare \/>/)
+const pubData = code(read('lib/shell/public-shell-data.ts'))
+t('the public layer: the projects header and footer from publicShellData, no account, no site menu', () => {
+  assert.doesNotMatch(pub, /<TopMenu\b|<FooterMenu\b|AccountButton|siteShellData/)
+  assert.match(pub, /<ProjectHeader data=\{shell\} \/>/)
+  assert.match(pub, /<ProjectFooter data=\{shell\} \/>/)
+  assert.match(pub, /publicShellData\(lang\)/)
+  assert.match(pubData, /account: null,/)
+  assert.doesNotMatch(pubData, /accountLinks|appShellAuthSide/)
 })
 t('the protected layer and the guest branch keep the full header and footer', () => {
   for (const [name, s] of [['protected', prot], ['guest', guest]]) {

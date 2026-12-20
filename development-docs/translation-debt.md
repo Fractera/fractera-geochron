@@ -13,4 +13,4 @@ Format, one line per debt, address first:
 
 ## Open debts
 
-(none recorded yet)
+- `app/[lang]/(publicLayer)/_widgets/static/widget-static-geochron/` — the Geochron landing (home page): its words (`words.ts`, `day-ru.json`, `scenes-ru.json`) are Russian only; `/en` shows them in Russian. Owes: en. Why deferred: core step 986 G5 — «/ru first». (2026-12-18)

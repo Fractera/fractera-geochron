@@ -25,17 +25,24 @@ export function nodeCoreOrigin(): string | null {
 // СВЯЗИ ЭЛЕМЕНТА С УЗЛОМ (шаг 324-7, решение владельца 2026-09-28: «новый раздел который отрубает синхронизацию проекта от
 // CONFIG, от блоков, от дизайна и позволяет проекту продолжить своё развитие абсолютно самостоятельно»). Переключатели — в
 // «Настройках» элемента у ядра; состояние узел пишет в `SERVICE_DATA_DIR/links.json` (`{ config }`).
-// Нет файла или ключа — связь включена, как было всегда. Выключенная: CONFIG — копия настроек проекта не ложится поверх
+// Нет файла или ключа — действует умолчание элемента (`OWN_LINK_DEFAULTS` ниже). Выключенная: CONFIG — копия настроек проекта не ложится поверх
 // своих файлов и не забирается; Дизайн — оформление не забирается. «Блоки» узел выключает в `components.json` сам.
 export type LinkKind = "config"
 
+// Geochron's own default (Roma, 2026-12-20, card cd689bfd: «Да так и. Нужно» — its own domain, name and look): the CONFIG link
+// is OFF unless the node says otherwise in `links.json`, so APP-CONFIG/PLATFORM-CONFIG of this element give the title,
+// og:site_name, the name and the icons on every node. The node's explicit switch still wins.
+const OWN_LINK_DEFAULTS: Record<LinkKind, boolean> = { config: false }
+
 export function linkOn(kind: LinkKind): boolean {
+  const fallback = OWN_LINK_DEFAULTS[kind]
   const dir = process.env.SERVICE_DATA_DIR?.trim()
-  if (!dir) return true
+  if (!dir) return fallback
   try {
-    return (JSON.parse(readFileSync(join(dir, "links.json"), "utf8")) as Record<string, unknown>)[kind] !== false
+    const v = (JSON.parse(readFileSync(join(dir, "links.json"), "utf8")) as Record<string, unknown>)[kind]
+    return typeof v === "boolean" ? v : fallback
   } catch {
-    return true
+    return fallback
   }
 }
 

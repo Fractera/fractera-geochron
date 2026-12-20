@@ -10,6 +10,7 @@
     "skipLibCheck": true,
     "strict": true,
     "noEmit": true,
+    "allowImportingTsExtensions": true,
     "esModuleInterop": true,
     "module": "esnext",
     "moduleResolution": "bundler",
@@ -41,10 +42,13 @@
     ".next-a/types/**/*.ts",
     ".next-a/dev/types/**/*.ts",
     ".next-b/types/**/*.ts",
-    ".next-b/dev/types/**/*.ts"
+    ".next-b/dev/types/**/*.ts",
+    ".next-eyes/types/**/*.ts",
+    ".next-eyes/dev/types/**/*.ts"
   ],
   "exclude": [
     "node_modules",
-    "WEB4-ITEMS"
+    "WEB4-ITEMS",
+    "study"
   ]
 }

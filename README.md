@@ -14,10 +14,11 @@ what can run at the same time, and warns about a conflict before it happens.
 </p>
 
 <p align="center">
-  <a href="https://fractera.ai"><img src="docs/readme/snippet-en.png" alt="Time, places and people in one plan: a calendar that knows you can't teleport" width="100%"></a>
+  <a href="https://geochron.fractera.ai"><img src="docs/readme/snippet-en.png" alt="Time, places and people in one plan: a calendar that knows you can't teleport" width="100%"></a>
 </p>
 
 <p align="center">
+  <a href="https://geochron.fractera.ai"><b>Website: geochron.fractera.ai</b></a> ·
   <a href="https://fractera.ai"><b>Get Fractera free</b></a> ·
   <a href="https://github.com/Fractera/web4-node-starter-kit"><b>Main repository</b></a> ·
   <a href="#questions-and-answers"><b>Questions and answers</b></a>
@@ -229,7 +230,7 @@ it:
 
 | You want to | In the view | In words |
 |---|---|---|
-| move a matter | drag the block | "move the print shop to 11:00" |
+| move a matter | drag it on the thread | "move the print shop to 11:00" |
 | add a matter to a group | drag it into the frame | "pick up the parcel on the way" |
 | take a matter out of a group | drag it out of the frame | "the pharmacy separately" |
 | pull a matter from another day | open that day and drag it here | "the parcel from Friday to today" |

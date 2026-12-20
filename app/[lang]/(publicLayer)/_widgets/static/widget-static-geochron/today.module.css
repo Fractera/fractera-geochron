@@ -1,0 +1,125 @@
+/* Round 7: the section «Сегодня · План и Дела». The phone's parts are fractera-projects' landing.module.css (e108a75) 1:1 — .stage .stageL
+   .group .plate .phone .bezel .screenGlass .island .shot .glare .duo .duoBox .duoCap, @keyframes phoneIn, --air --out --gold; the callout
+   is its callout.module.css changed by the architect's 2566; the light sequence and the copy follow section3.ru.html. The finished picture
+   is the base (no JavaScript, phones, touch, less motion); the play exists only under [data-motion="on"], set by today-motion.client.tsx. */
+.root {
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --air: cubic-bezier(0.2, 0.72, 0.2, 1);
+  --gold: #ffd9a4;
+  --tx: #dcd8f3;
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  scroll-margin-top: 4rem;
+  padding: clamp(64px, 7vw, 104px) clamp(20px, 5vw, 72px);
+  font-family: "Geologica Variable", system-ui, sans-serif;
+  color: var(--tx);
+  background: radial-gradient(90% 80% at 30% 40%, #2c1d78 0%, #1b1150 65%);
+  -webkit-font-smoothing: antialiased;
+}
+.inner { position: relative; margin: 0 auto; max-width: min(1180px, var(--app-w, 80rem)); display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4.5vw, 72px); row-gap: 2rem; }
+
+/* ───────── the stage: the phone itself is real-phone.tsx (fractera-projects, 1:1); this section sets its size and tilt ───────── */
+.stage { --ry: -25deg; --rz: 6deg; min-height: 46rem; }
+.stageL { --ry: 25deg; --rz: -6deg; }
+.shot { position: absolute; left: 0; top: 6.5%; width: 100%; height: 93.5%; object-fit: cover; object-position: top; }
+
+/* the two phones and their caption, centred under both (fractera-projects, 1:1) */
+.duoBox { min-width: 0; }
+.duo { position: relative; display: flex; justify-content: center; padding-top: 6.25rem; min-width: 0; }
+.duo .stage { flex: 0 0 19rem; min-height: 42rem; }
+.duo .stage + .stage { margin-left: -3.5rem; z-index: 2; }
+.duoCap { margin: 38px 0 0; text-align: center; font-size: 0.875rem; line-height: 1.5; color: var(--tx); opacity: 0.8; text-wrap: balance; }
+
+/* ───────── the callout (callout.module.css, changed by his 2566): a dot on the bezel, an angled rise, the turn, the shelf, the words ───────── */
+/* the dot on the metal edge of its tilted phone: fractera-projects' + 36px put it on the island here (measured at 1440: 22 px low) */
+.call { position: absolute; z-index: 5; pointer-events: none; top: 2.5rem; height: calc(5rem + 14px); }
+.callSvg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.callSvg polyline { fill: none; stroke: var(--gold); stroke-width: 1.6; stroke-dasharray: 1; }
+.dot { position: absolute; bottom: -4.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px rgb(255 217 164 / 0.8); }
+.cl .dot { right: -4.5px; }
+.cr .dot { left: -4.5px; }
+.txt { position: absolute; bottom: calc(100% + 8px); left: 0; right: 0; margin: 0; color: var(--gold); }
+.cl .txt { text-align: left; }
+.cr .txt { text-align: right; }
+.txt b { display: block; font-size: 19px; font-weight: 600; line-height: 1.2; }
+.txt small { display: block; margin-top: 3px; font-size: 14px; font-weight: 500; opacity: 0.85; }
+/* the dots stand on the bezels of the tilted phones (measured at 1440, as fractera-projects did) */
+.c1 { right: calc(50% + 7.75rem); width: 13.5rem; }
+.c2 { left: calc(50% + 7.75rem); width: 11.5rem; }
+
+/* ───────── the copy ───────── */
+.copy { max-width: 34rem; }
+.kick { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; font-weight: 600; color: rgb(255 255 255 / 0.85); }
+.kick span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgb(255 255 255 / 0.12); font-size: 14px; }
+.h2 { margin: 0 0 22px; font-family: inherit; font-size: 44px; font-weight: 750; line-height: 1.06; letter-spacing: -1.4px; color: #fff; text-wrap: balance; }
+.lead { margin: 0 0 14px; font-size: 17px; line-height: 1.62; color: var(--tx); text-wrap: pretty; }
+.lead b { font-weight: 600; color: #fff; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 0; }
+.btn { display: inline-flex; align-items: center; gap: 10px; height: auto; padding: 14px 22px; border-radius: 14px; font-size: 16px; font-weight: 650; color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22); text-decoration: none; transition: transform 160ms var(--out), background-color 200ms var(--out); }
+.btn svg { width: 17px; height: 17px; opacity: 0.7; }
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+.btnP { background: #fff; color: #1d1240; box-shadow: none; }
+@media (hover: hover) { .btn:hover { background: rgb(255 255 255 / 0.18); } .btnP:hover { background: #f1eeff; } }
+
+/* ───────── the play: only when the island has switched it on (hover + wide + no reduced motion) ───────── */
+@media (hover: hover) and (min-width: 68.01rem) and (prefers-reduced-motion: no-preference) {
+  .root[data-motion="on"][data-roll] * { animation-play-state: paused !important; }
+  .root[data-motion="on"]:not([data-live]) .dot { opacity: 0; }
+  .root[data-motion="on"]:not([data-live]) .callSvg polyline { stroke-dashoffset: 1; }
+  .root[data-motion="on"]:not([data-live]) .txt { clip-path: inset(0 100% 0 0); }
+  /* the phones arrive, then «План» brightens while «Дела» dims, then the other way, then both normal (section3.ru.html) */
+  .root[data-motion="on"][data-live] :is(.pl, .pr) { animation: phoneIn 1.2s var(--air) 0.2s both, 9s linear both; }
+  .root[data-motion="on"][data-live] .pl { animation-name: phoneIn, litL; }
+  .root[data-motion="on"][data-live] .pr { animation-name: phoneIn, litR; }
+  .root[data-motion="on"][data-live] .c1 .dot { animation: show 250ms ease-out 1.1s both; }
+  .root[data-motion="on"][data-live] .c1 .up { animation: draw 340ms ease-in 1.35s both; }
+  .root[data-motion="on"][data-live] .c1 .shelf { animation: draw 410ms ease-out 1.69s both; }
+  .root[data-motion="on"][data-live] .c1 .txt { animation: wipe 600ms var(--out) 2.1s both; }
+  .root[data-motion="on"][data-live] .c2 .dot { animation: show 250ms ease-out 3.4s both; }
+  .root[data-motion="on"][data-live] .c2 .up { animation: draw 340ms ease-in 3.65s both; }
+  .root[data-motion="on"][data-live] .c2 .shelf { animation: draw 410ms ease-out 3.99s both; }
+  .root[data-motion="on"][data-live] .c2 .txt { animation: wipe 600ms var(--out) 4.4s both; }
+}
+@keyframes phoneIn { from { translate: 0 3rem; scale: 0.94; } to { translate: 0 0; scale: 1; } }
+@keyframes litL { 0%, 11% { filter: none; } 15%, 35% { filter: brightness(1.12) saturate(1.06); } 40%, 58% { filter: brightness(0.5) saturate(0.75); } 64%, 100% { filter: none; } }
+@keyframes litR { 0%, 11% { filter: none; } 15%, 35% { filter: brightness(0.5) saturate(0.75); } 40%, 58% { filter: brightness(1.12) saturate(1.06); } 64%, 100% { filter: none; } }
+@keyframes show { from { opacity: 0; } to { opacity: 1; } }
+/* the visibility step keeps a not-yet-drawn line from showing its cap */
+@keyframes draw { from { stroke-dashoffset: 1; visibility: hidden; } 1% { visibility: visible; } to { stroke-dashoffset: 0; } }
+@keyframes wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ───────── phones and touch: a finished picture — the phones above, the copy under them (fractera-projects' sizes, 1:1) ───────── */
+@media (hover: none), (max-width: 68rem) {
+  .inner { grid-template-columns: minmax(0, 1fr); }
+  .copy { max-width: 36rem; }
+  .duo .stage { flex-basis: 14.5rem; }
+  .stage { min-height: 31rem; --ry: -17deg; --rz: 4deg; }
+  .stageL { --ry: 17deg; --rz: -4deg; }
+  .duo { --pw: 14.5rem; --pr: 42px; --br: 40px; --bp: 7px; --gr: 33px; --ih: 19px; --it: 7px; --edge: inset 0 0 0 1.5px rgb(255 255 255 / 0.5), 3px 3px 0 #4b5064, 0 1.6rem 2.6rem rgb(0 0 0 / 0.45); }
+  .duo { --tilt-move: none; }
+}
+@media (max-width: 44rem) {
+  .root { padding: 60px 20px 56px; }
+  .h2 { font-size: clamp(2rem, 9vw, 2.75rem); letter-spacing: -1px; }
+  .lead { font-size: 16.5px; }
+  .btns .btn { flex: 1 1 auto; justify-content: center; }
+  .duo .stage { flex-basis: 11.5rem; min-height: 27rem; }
+  .duo .stage + .stage { margin-left: -1.5rem; }
+  .duo { --pw: 11.5rem; --pr: 34px; --br: 32px; --bp: 5px; --gr: 27px; --ih: 14px; --it: 6px; --plate: none; }
+  .call { height: calc(5rem + 14px); }
+  .c1 { right: calc(50% + 4rem); width: calc(50% - 4rem); }
+  .c2 { left: calc(50% + 4rem); width: calc(50% - 4rem); }
+  .txt b { font-size: 16px; }
+  .txt small { font-size: 12.5px; }
+}
+@media (max-width: 23rem) {
+  .duo .stage { flex-basis: 10rem; }
+  .duo { --pw: 10rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+}

@@ -1,0 +1,229 @@
+{
+ "hero": {
+  "brand": "Geochron · Fractera",
+  "pill": "Open source",
+  "title": "Time, places and people in one plan",
+  "lead1": "A calendar that knows you can’t teleport",
+  "lead2": "It counts the journeys and the tradespeople’s time slots, and uses Wickens’ theory to see what can be done at the same time. Code does the maths; AI only turns your words into a plan.",
+  "primary": "How it works",
+  "why": "Why code does the maths",
+  "source": "Open Geochron on GitHub",
+  "exampleLabel": "For example,",
+  "example": "a plumber is at your home until 16:00, and the film starts at 16:00 on the other side of town. A calendar sees no clash. Geochron sees 55 minutes of travel and suggests in advance a screening you can make, or a morning slot for the plumber."
+ },
+ "today": {
+  "kicker": "Today · Plan and Matters",
+  "title": "One day in the life of a busy Londoner",
+  "lead1": "Claire is forty-one. She is chief product officer and co-owner of a fintech, mum to Ava and Leo, dances on Thursdays, and this winter she is also buying a house and hiring a Product Owner.",
+  "lead2": [
+   "Take her Thursday, 17 December: ",
+   "twenty-five events in eleven places across London and three and a half hours on the road.",
+   " In her Personal HQ the day sits in two sections: “Plan”, the day hour by hour, and “Matters”, what’s happening now."
+  ],
+  "toPlan": "To the plan",
+  "toDeeds": "To the matters",
+  "plan": [
+   "Plan",
+   "hour by hour"
+  ],
+  "deeds": [
+   "Matters",
+   "what’s happening now"
+  ],
+  "altPlan": "The “Plan” section in Personal HQ: Claire’s Thursday hour by hour",
+  "altDeeds": "The “Matters” section in Personal HQ: what Claire has on right now",
+  "caption": "Left, “Plan”; right, “Matters” in Personal HQ. Sample data.",
+  "planSrc": "/geochron/today/plan-en.webp",
+  "deedsSrc": "/geochron/today/deeds-en.webp"
+ },
+ "artifacts": {
+  "kicker": "Event artifacts",
+  "title": "Where does each event’s artifact come from?",
+  "lead1": "You just write in the chat. AI splits the message into parts and works out which project, matter and event each one belongs to. It fills each part out and puts it in that matter’s chat, and the event’s artifact is rebuilt straight away, so it is always up to date.",
+  "lead2": [
+   "On Wednesday Claire wrote in the main chat: ",
+   "“By the way, tomorrow see the head, give the baking dish back when I meet the girls, and find Leo’s reindeer jumper.”",
+   " One sentence became three of Thursday’s matters, and each one’s artifact was updated."
+  ],
+  "caption": "Left, the main Personal HQ chat; right, a matter’s chat and its event’s artifact. Sample data.",
+  "pause": "Pause",
+  "play": "Play",
+  "chats": "Chats",
+  "hq": "Personal HQ",
+  "bot": "bot",
+  "day": "Wednesday 16 December",
+  "today": "Today",
+  "hint": "Message",
+  "agent": "Agent",
+  "from": "✉️ From the main chat · 16:40",
+  "adds": "filling in",
+  "stepsTab": "Steps",
+  "artsTab": "Artifacts",
+  "fresh": "↻ updated",
+  "space": "space",
+  "enter": "return",
+  "sent": "16:40 ✓✓",
+  "clock": "16:40",
+  "keys": [
+   "qwertyuiop",
+   "asdfghjkl",
+   "zxcvbnm"
+  ],
+  "phrase": [
+   "By the way, ",
+   0,
+   ", ",
+   1,
+   " and ",
+   2
+  ],
+  "parts": [
+   "tomorrow see the head",
+   "give the baking dish back when I meet the girls",
+   "find Leo’s reindeer jumper"
+  ],
+  "earlier": [
+   {
+    "who": "bot",
+    "text": "⏰ Gym at Angel at 06:15. Leave at 06:05, it’s a nine-minute drive.",
+    "at": "06:00"
+   },
+   {
+    "who": "me",
+    "text": "On my way 💪",
+    "at": "06:04 ✓✓"
+   },
+   {
+    "who": "bot",
+    "text": "James has landed in Edinburgh and is back on Thursday at 19:15.",
+    "at": "15:02"
+   },
+   {
+    "who": "bot",
+    "text": "Thursday’s plan is ready: twenty-five events in eleven places, the first at 06:20.",
+    "at": "16:12"
+   }
+  ],
+  "matters": [
+   {
+    "t": "08:00",
+    "name": "Ava’s tournament",
+    "path": "Family › Clubs · Thu 08:00",
+    "crumb": "Clubs",
+    "sub": "Family › Clubs · in progress",
+    "model": "Sonnet",
+    "chip": "12 December",
+    "earlier": "The tournament is on Saturday 19 December in Enfield. The team coach leaves at 08:45 from the hall in Holloway.",
+    "adds": [
+     "📅 Thursday, 08:00 · Mrs Owen’s office",
+     "✍️ Sign the tournament form: without a signature Ava can’t get on the coach",
+     "⏰ I’ll remind you at 07:40, before you leave for school"
+    ],
+    "when": "Event · Thursday, 08:00",
+    "paint": {
+     "facts": [
+      "Now"
+     ],
+     "sections": [
+      "What to fill in on the form"
+     ],
+     "checks": [
+      "Sign the form"
+     ]
+    }
+   },
+   {
+    "t": "08:15",
+    "name": "Secret Santa",
+    "path": "For me › Friends · Thu 08:15",
+    "crumb": "Friends",
+    "sub": "For me › Friends · in progress",
+    "model": "Haiku",
+    "chip": "1 December",
+    "earlier": "You draw names over coffee on Thursday and swap presents on Friday. The present is up to £20.",
+    "adds": [
+     "📅 Thursday, 08:15 · coffee with Sophie and Priya",
+     "🥧 The blue ceramic pie dish, you’ve had it since the November dinner",
+     "⏰ I’ll set a reminder for the evening: dish in your bag"
+    ],
+    "when": "Event · Thursday, 08:15",
+    "paint": {
+     "sections": [
+      "Give back to Priya"
+     ],
+     "checks": [
+      "Pie dish in the bag"
+     ]
+    }
+   },
+   {
+    "t": "06:50",
+    "name": "Jumper Day",
+    "path": "Family › School · Thu 06:50",
+    "crumb": "School",
+    "sub": "Family › School · in progress",
+    "model": "Sonnet",
+    "chip": "10 December",
+    "earlier": "Thursday is Christmas Jumper Day at school, a pound each in an envelope for charity.",
+    "adds": [
+     "📦 Leo’s jumper is in the loft, in the “Christmas” box by the hatch",
+     "🧶 Ava’s snowflake jumper is hanging in her wardrobe",
+     "⏰ I’ll remind you at 06:45, before the school run"
+    ],
+    "when": "Event · Thursday, 06:50",
+    "paint": {
+     "sections": [
+      "Where the jumpers are"
+     ],
+     "checks": [
+      "Reindeer jumper"
+     ]
+    }
+   }
+  ],
+  "still": {
+   "wide": [
+    [
+     343.2,
+     548.2,
+     528.2,
+     212
+    ],
+    [
+     343.2,
+     596.9,
+     505.4,
+     302
+    ],
+    [
+     343.2,
+     615.6,
+     466.2,
+     392
+    ]
+   ],
+   "narrow": [
+    [
+     201.9,
+     516.3,
+     213.8,
+     318
+    ],
+    [
+     201.9,
+     548.4,
+     210.4,
+     408
+    ],
+    [
+     201.9,
+     560.8,
+     205.7,
+     498
+    ]
+   ],
+   "bubTop": 693,
+   "msgsBottom": 181
+  }
+ }
+}

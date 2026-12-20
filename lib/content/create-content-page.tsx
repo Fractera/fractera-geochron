@@ -9,6 +9,7 @@ import { brand } from '@/lib/brand'
 import { StandardContentPage, type Breadcrumb } from '@/components/content-page/standard-content-page'
 import type { KindSet } from '@/components/sections/page-body'
 import { featureOn } from '@/config/platform-config'
+import { configValueForLang } from '@/config/app-config'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // createContentPage — the page factory. It turns a content descriptor into a
@@ -161,6 +162,8 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
     // Social snippet image MUST be an absolute URL — Telegram/Facebook/LinkedIn
     // scrapers ignore relative og:image paths. (JSON-LD below already uses abs().)
     const ogImageUrl = abs(meta.ogImage.replace('{lang}', lang))
+    // 988-fin: the site's name in the page's language (APP-CONFIG `i18n.name`), the shared name otherwise
+    const siteName = configValueForLang('name', lang) || brand().name
     return {
       // `absolute` по той же причине, что и у поста: корневой шаблон
       // `%s | <имя сайта>` иначе добавит имя второй раз.
@@ -169,7 +172,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
       // содержимого пока нет вовсе. Прежняя склейка давала при этом `<title> |
       // Fractera</title>` — вид испорченной разметки, по которому поисковик судит
       // о качестве сайта. Пусто → остаётся одно имя сайта.
-      title: { absolute: seoTitle ? `${seoTitle} | ${brand().name}` : brand().name },
+      title: { absolute: seoTitle ? `${seoTitle} | ${siteName}` : siteName },
       description: c.description,
       keywords: c.keywords,
       alternates: buildAlternates(lang, meta.subPath, config.noindex || config.closedBranch ? [] : alternatesLanguages(lang, config.data)),
@@ -188,7 +191,7 @@ export function createContentPage<C extends ContentPageContent>(config: ContentP
         // 431: главная — сайт, а не статья; страница-услуга — тоже не статья. Остальные страницы — статьи.
         type: meta.subPath === '' || meta.service ? 'website' : 'article',
         url: `${SITE}/${lang}${meta.subPath}`,
-        siteName: brand().name,
+        siteName,
         title: seoTitle,
         description: c.description,
         images: [{ url: ogImageUrl, width: 1200, height: 630, alt: c.title }],

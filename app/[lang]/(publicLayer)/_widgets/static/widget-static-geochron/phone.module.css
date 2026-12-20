@@ -1,0 +1,151 @@
+/* The phone of screen two plays Claire's day (round 3): Telegram on iOS, light theme — the chat «Личный Штаб», its cards, the keyboard and the
+   Mini App's sheet. Sizes are the drawn phone's 316 × 696 px screen (about 0.8 of an iPhone's points). The wallpaper and the bubbles are the kit's
+   Telegram look (globals.css, the Mini App's chat): Telegram's own pattern is its artwork and is not copied. */
+.phone {
+  /* L.3: the same phone at every width — Safari's text autosizing must not enlarge its small lines on a narrow screen */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --blue: #007aff;
+  --orange: #ff9500;
+  --hint: #8e8e93;
+  --in: #ffffff;
+  --out: #e2fbcb;
+  --out-meta: #3f9a3c;
+  --kb: 200px;
+  --safe: 22px;
+  --rise: 440ms cubic-bezier(0.23, 1, 0.32, 1);
+  --ios: 320ms cubic-bezier(0.32, 0.72, 0, 1);
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(160deg, #d3e6ae 0%, #b2d597 48%, #8fc08c 100%);
+  color: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Inter, system-ui, sans-serif;
+  font-size: 12.5px;
+  line-height: 16.5px;
+  letter-spacing: -0.1px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.host { position: absolute; inset: 0; border-radius: inherit; }
+
+/* the status bar and Telegram's header */
+.status { position: absolute; top: 0; left: 0; right: 0; z-index: 7; display: flex; align-items: center; justify-content: space-between; height: 46px; padding: 3px 24px 0 34px; font-size: 13.5px; font-weight: 600; letter-spacing: -0.2px; font-variant-numeric: tabular-nums; }
+.icons { display: flex; align-items: center; gap: 4px; }
+.icons svg { width: 15px; height: 15px; }
+.head { position: absolute; top: 0; left: 0; right: 0; z-index: 6; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 94px; padding: 46px 10px 0 6px; background: rgba(247, 247, 247, 0.94); backdrop-filter: blur(14px) saturate(1.6); box-shadow: 0 0.5px 0 rgba(0, 0, 0, 0.2); }
+.back { display: flex; align-items: center; color: var(--blue); font-size: 14px; }
+.back svg { width: 22px; height: 22px; margin-right: -3px; }
+.title { text-align: center; line-height: 1.2; }
+.title b { display: block; font-size: 14.5px; font-weight: 600; }
+.title span { font-size: 11.5px; color: var(--hint); }
+.title .typing { color: var(--blue); }
+.dots { display: inline-flex; gap: 2px; margin-right: 4px; vertical-align: 2px; }
+.dots i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; animation: dot 1s infinite ease-in-out; }
+.dots i:nth-child(2) { animation-delay: 0.15s; }
+.dots i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes dot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.ava { justify-self: end; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #ff6aa0, #7c3aed); font-size: 16px; }
+
+/* the feed stands on the input bar; the keyboard lifts both */
+.lift { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; transition: transform var(--ios); }
+.phone[data-kbd="1"] .lift { transform: translateY(calc(var(--safe) - var(--kb))); }
+.feed { display: flex; flex-direction: column; gap: 6px; padding: 0 8px 8px; }
+.day { align-self: center; margin-bottom: 2px; padding: 2px 8px; border-radius: 10px; background: rgba(0, 0, 0, 0.22); color: #fff; font-size: 11px; font-weight: 600; }
+.msg { position: relative; max-width: 84%; align-self: flex-start; }
+.out { align-self: flex-end; }
+.bubble { position: relative; padding: 5px 9px 6px; border-radius: 15px 15px 15px 5px; background: var(--in); box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13); overflow-wrap: anywhere; }
+.bubble::before { content: ""; position: absolute; left: -5px; bottom: 0; width: 10px; height: 12px; background: radial-gradient(10px 12px at 0 0, transparent 98%, var(--in) 100%); }
+.out .bubble { border-radius: 15px 15px 5px 15px; background: var(--out); }
+.out .bubble::before { left: auto; right: -5px; background: radial-gradient(10px 12px at 100% 0, transparent 98%, var(--out) 100%); }
+.pad { display: inline-block; width: 34px; height: 1px; }
+.out .pad { width: 46px; }
+.meta { position: absolute; right: 8px; bottom: 3px; display: inline-flex; align-items: center; gap: 2px; font-size: 10px; line-height: 14px; color: var(--hint); font-variant-numeric: tabular-nums; }
+.out .meta { color: var(--out-meta); }
+.meta svg { width: 13px; height: 13px; }
+.tall { padding-bottom: 17px; }
+.cap { font-weight: 600; }
+.quote { position: relative; margin: 4px 0 1px; padding: 3px 20px 4px 8px; border-radius: 6px; background: rgba(0, 122, 255, 0.09); box-shadow: inset 3px 0 0 var(--blue); }
+.quote::after { content: "\201D"; position: absolute; top: 2px; right: 6px; color: var(--blue); font-size: 15px; font-weight: 700; line-height: 1; }
+
+/* the matter's card: a photo message, its caption above the photo (the snippet), its two buttons under it */
+.card { width: 248px; max-width: none; }
+.card .bubble { padding: 0; }
+.capbox { padding: 6px 9px 6px; }
+.capl { overflow: hidden; white-space: nowrap; font-weight: 400; }
+.capl b { font-weight: 600; }
+.photo { position: relative; display: block; overflow: hidden; border-radius: 0 0 15px 5px; background: #dfe5ec; aspect-ratio: 720 / 378; }
+.photo img { display: block; width: 100%; height: 100%; }
+.stamp { position: absolute; right: 6px; bottom: 6px; padding: 1px 6px; border-radius: 8px; background: rgba(0, 0, 0, 0.38); color: #fff; font-size: 10px; line-height: 14px; }
+.keys { display: flex; gap: 3px; margin-top: 3px; }
+.key { flex: 1; display: grid; place-items: center; height: 30px; padding: 0 4px; border-radius: 9px; background: rgba(46, 74, 42, 0.28); color: #fff; font-size: 11.5px; font-weight: 600; white-space: nowrap; transition: background-color 160ms, box-shadow 160ms, transform 160ms var(--rise); }
+.key[data-glow="1"] { background: var(--orange); box-shadow: 0 0 0 2px rgba(255, 149, 0, 0.35), 0 0 18px 3px rgba(255, 149, 0, 0.7); transform: scale(0.97); }
+
+/* the input bar, the home indicator, the keyboard */
+.bar { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 7px; padding: 6px 8px calc(6px + var(--safe)); background: rgba(247, 247, 247, 0.98); box-shadow: 0 -0.5px 0 rgba(0, 0, 0, 0.2); }
+.bar > svg { flex: none; width: 22px; height: 22px; margin-bottom: 4px; color: var(--hint); }
+.field { position: relative; flex: 1; min-height: 30px; padding: 6px 28px 6px 11px; border-radius: 16px; background: #fff; box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22); overflow-wrap: anywhere; }
+.field > svg { position: absolute; right: 7px; bottom: 6px; width: 18px; height: 18px; color: var(--hint); }
+.hint { color: #c2c2c6; }
+.caret { display: inline-block; width: 1.5px; height: 14px; margin-left: 1px; vertical-align: -2px; background: var(--blue); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.send { flex: none; display: grid; place-items: center; width: 28px; height: 28px; margin-bottom: 1px; border-radius: 50%; background: var(--blue); color: #fff; }
+.send svg { width: 17px; height: 17px; }
+.home { position: absolute; left: 50%; bottom: 7px; z-index: 8; width: 108px; height: 4px; margin-left: -54px; border-radius: 3px; background: #000; }
+.kbd { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; height: var(--kb); padding: 7px 3px 0; background: #d1d4db; transform: translateY(100%); transition: transform var(--ios); }
+.phone[data-kbd="1"] .kbd { transform: none; }
+/* a row is as wide as the screen: letters share it, the grey keys keep their width (the Russian row 3 has two of them and nine letters) */
+.row { display: flex; gap: 4px; margin-bottom: 9px; }
+.k { flex: 1 1 0; min-width: 0; display: grid; place-items: center; height: 33px; border-radius: 5px; background: #fff; box-shadow: 0 1px 0 rgba(0, 0, 0, 0.3); font-size: 15.5px; color: #000; }
+.dark { background: #abb0bb; font-size: 12px; }
+.dark svg { width: 16px; height: 16px; }
+.k.wideKey { flex: 0 0 31px; }
+.k.space { flex: 4 1 0; font-size: 12px; }
+.k.enter { flex: 0 0 64px; }
+.kfoot { display: flex; justify-content: space-between; padding: 0 20px; color: #50555c; }
+.kfoot svg { width: 19px; height: 19px; }
+
+/* the Mini App's sheet: Telegram's (grabber, «Личный Штаб», ✕), inside it the artifact as the kit's tool draws it, in Telegram's light theme */
+.dim { position: absolute; inset: 0; z-index: 9; background: rgba(0, 0, 0, 0.3); opacity: 0; transition: opacity 700ms; pointer-events: none; }
+.phone[data-sheet="1"] .dim { opacity: 1; }
+.sheet {
+  --background: #ffffff; --foreground: #000000; --card: #ffffff; --card-foreground: #000000; --popover: #ffffff; --popover-foreground: #000000;
+  --muted: #efeff4; --muted-foreground: #6d6d72; --accent: #efeff4; --accent-foreground: #000000; --secondary: #efeff4; --secondary-foreground: #000000;
+  --primary: #007aff; --primary-foreground: #ffffff; --ring: #007aff; --border: #c8c7cc; --input: #c8c7cc; --tg-card: #ffffff;
+  --fs-h2: 19px; --fs-h2-md: 19px; --fs-h3: 14.5px; --fs-h3-md: 14.5px; --fs-body: 12.5px; --fs-body-md: 12.5px; --fs-small: 11px; --type-leading: 1.5;
+  position: absolute; left: 0; right: 0; top: 50px; bottom: 0; z-index: 10;
+  display: flex; flex-direction: column;
+  border-radius: 13px 13px 0 0; background: #efeff4; color: #000;
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.16);
+  transform: translateY(102%); transition: transform 700ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.phone[data-sheet="1"] .sheet { transform: none; }
+.phone[data-closing="1"] .sheet { transition-duration: 480ms; }
+.grab { position: absolute; top: 5px; left: 50%; width: 34px; height: 4px; margin-left: -17px; border-radius: 2px; background: rgba(60, 60, 67, 0.3); }
+.sheetHead { flex: none; display: grid; grid-template-columns: 30px 1fr 30px; align-items: center; height: 44px; padding: 8px 10px 0; }
+.round { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: rgba(118, 118, 128, 0.12); color: #3c3c43; }
+.round svg { width: 14px; height: 14px; }
+.sheetTitle { text-align: center; font-size: 14px; font-weight: 600; }
+.doc { position: relative; flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 2px 10px 26px; scrollbar-width: none; }
+.doc::-webkit-scrollbar { display: none; }
+/* round 5, C: the sheet speaks in the phone's own type — the element's heading font (a serif here) never reaches into Telegram */
+.docTitle { margin: 4px 4px 10px; font-family: inherit; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -0.3px; }
+.doc :global(:is(h1, h2, h3, h4)) { font-family: inherit; letter-spacing: -0.2px; }
+.frame { border-radius: 12px; }
+.doc :global([data-block="artifact-markdown-picture"] img) { aspect-ratio: 16 / 9; object-fit: cover; }
+.doc :global([data-block="artifact-markdown-table"]) { font-size: 11px; }
+.doc :global([data-block="artifact-markdown-table"] th), .doc :global([data-block="artifact-markdown-table"] td) { height: auto; padding: 4px 5px; }
+.doc :global([data-slot="checkbox"]) { width: 14px; height: 14px; }
+/* a ☑ of the body looks empty until the reading ticks it (data-tick), then it pops in */
+.doc :global([data-slot="checkbox"][data-checked]:not([data-tick])) { border-color: var(--input); background: transparent; }
+.doc :global([data-slot="checkbox"][data-checked]:not([data-tick]) [data-slot="checkbox-indicator"]) { opacity: 0; }
+.doc :global([data-slot="checkbox"][data-tick]) { opacity: 1; }
+.doc :global([data-slot="checkbox"][data-tick] [data-slot="checkbox-indicator"]) { animation: tick 420ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes tick { from { transform: scale(0.3); opacity: 0; } 60% { transform: scale(1.35); opacity: 1; } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .lift, .kbd, .sheet, .dim, .key { transition: none; }
+  .doc :global([data-slot="checkbox-indicator"]), .dots i, .caret { animation: none; }
+}

@@ -25,6 +25,7 @@ const CONTAINERS = new Set([
   // 425 (владелец 2026-10-07: только shadcn): контейнеры-компоненты `components/ui` и типографики — каждый передаёт свойства
   // на свой DOM-элемент (`...props`), поэтому `data-block` доходит до страницы. Новый контейнерный компонент — строка здесь.
   'Card', 'CardHeader', 'CardContent', 'CardFooter', 'Accordion', 'AccordionItem', 'Alert', 'FieldSet', 'FieldGroup', 'Field',
+  'Carousel', 'CarouselContent', 'CarouselItem',
   'Collapsible', 'CollapsibleContent', 'ScrollArea', 'EmptyState', 'ButtonGroup', 'Table', 'Tabs', 'TabsContent',
   'H1', 'H2', 'H3', 'H4', 'P', 'Lead',
   // 577-4 (владелец 2026-10-23: «непоколебимый стандарт … без каких-либо ограничений»): строки и ячейки таблиц, списки определений,

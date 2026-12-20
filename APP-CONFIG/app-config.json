@@ -1,3 +1,31 @@
 {
-  "url": ""
+  "url": "https://geochron.fractera.ai",
+  "name": "Геохрон",
+  "short_name": "Геохрон",
+  "description": "Геохрон складывает дела всех ваших проектов в один план: время, места, дороги и то, что можно делать одновременно.",
+  "logo": "/brand/geochron-logo.png",
+  "seo": {
+    "titleTemplate": "%s | Геохрон",
+    "canonicalBase": "https://geochron.fractera.ai"
+  },
+  "og": {
+    "siteName": "Геохрон"
+  },
+  "i18n": {
+    "name": {
+      "en": "Geochron"
+    },
+    "short_name": {
+      "en": "Geochron"
+    },
+    "description": {
+      "en": "Geochron folds the matters of all your projects into one plan: time, places, travel and what can be done at the same time."
+    },
+    "og.siteName": {
+      "en": "Geochron"
+    },
+    "seo.titleTemplate": {
+      "en": "%s | Geochron"
+    }
+  }
 }

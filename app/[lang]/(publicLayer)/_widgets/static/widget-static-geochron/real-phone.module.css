@@ -1,0 +1,50 @@
+/* The landing's one drawn iPhone: fractera-projects' landing.module.css (e108a75) 1:1 — .stage .plate .group .phone .bezel .screenGlass
+   .island .glare. Sizes are variables, so a section shrinks the same phone without a second copy of it. The tilt follows --mx / --my of
+   any ancestor (the pointer in Round 7, the sweep at the end of Round 8's loop). */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  perspective: 1650px;
+  perspective-origin: 50% 42%;
+}
+.group {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(9deg + var(--my, 0) * -5deg)) rotateY(calc(var(--ry, -25deg) + var(--mx, 0) * 9deg)) rotateZ(var(--rz, 6deg));
+  transition: var(--tilt-move, transform 0.5s cubic-bezier(0.16, 1, 0.3, 1));
+}
+/* a glass plate behind the phone (sheet §2 «ghost plate») */
+.plate {
+  position: absolute;
+  top: 6%;
+  bottom: 4%;
+  width: 62%;
+  display: var(--plate, block);
+  border-radius: 60px;
+  border: 1px solid rgb(255 255 255 / 0.26);
+  background: rgb(255 255 255 / 0.05);
+}
+.r .plate { right: var(--plate-x, 4%); rotate: 5deg; }
+.l .plate { left: var(--plate-x, 4%); rotate: -5deg; }
+.phone {
+  position: relative;
+  width: var(--pw, 19rem);
+  aspect-ratio: 304 / 646;
+  padding: 3px;
+  border-radius: var(--pr, 55px);
+  background: linear-gradient(125deg, #6d7285 0%, #e9ebf4 28%, #8b90a4 52%, #f4f5fa 78%, #9aa0b4 100%);
+  /* the metal edge: a stack of offset shadows stands in for the slices of the sheet — cheap on every device */
+  box-shadow: var(--edge,
+    inset 0 0 0 1.5px rgb(255 255 255 / 0.5),
+    2px 2px 0 #5a6075, 4px 4px 0 #4b5064, 6px 6px 0 #3f4457, 8px 8px 0 #343849,
+    0 2.4rem 4rem rgb(0 0 0 / 0.5), 0 0.6rem 1.4rem rgb(0 0 0 / 0.35));
+}
+.bezel { height: 100%; padding: var(--bp, 9px); border-radius: var(--br, 52px); background: #07070c; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.14); }
+/* the glass is cut by its own radius AFTER any scale: a composited child (a blur, a transform) cannot square a corner over the bezel */
+.screenGlass { position: relative; height: 100%; overflow: hidden; border-radius: var(--gr, 43px); clip-path: inset(0 round var(--gr, 43px)); background: #000; }
+.island { position: absolute; z-index: 4; top: var(--it, 9px); left: 50%; translate: -50% 0; width: 31%; height: var(--ih, 24px); border-radius: 99px; background: #000; }
+.glare { position: absolute; inset: 0; z-index: 5; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgb(255 255 255 / 0.13) 44%, transparent 58%); }
+@media (prefers-reduced-motion: reduce) {
+  .group { transition: none; }
+}

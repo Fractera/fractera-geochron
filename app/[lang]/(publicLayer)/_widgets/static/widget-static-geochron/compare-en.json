@@ -1,0 +1,43 @@
+{
+ "compare": {
+  "kicker": "An honest comparison",
+  "title": "Geochron and the Personal HQ",
+  "text": [
+   "Both live in your Fractera node and work together, but they look at different things. The Personal HQ carries each matter from the first message to “✅ Done”. Geochron sees the whole day at once and lays it out across places and roads.",
+   "Each has its strengths and its limits. Here they are side by side."
+  ],
+  "hq": { "name": "Personal HQ", "tag": "Runs matters", "items": [
+   ["+", "Everything about a matter in one place", "Steps, chat, reminders with “✅ Done” and artifacts live in the matter’s card."],
+   ["+", "A morning review", "Every morning the secretary gathers what is waiting for you today."],
+   ["+", "Works on its own", "Matters keep moving even while Geochron sleeps."],
+   ["-", "Sees only its own", "Each project knows its own matters and none of its neighbours’."],
+   ["-", "No travel time", "The road and the slack between matters of different projects stay out of view."],
+   ["-", "No trip grouping", "It won’t suggest joining matters into one trip."]
+  ] },
+  "both": { "name": "The same", "tag": "In both", "items": [
+   ["=", "One node", "Both run on your computer or server."],
+   ["=", "You have the last word", "No decision is made without you."],
+   ["=", "Your Telegram", "Matter cards and the day’s card arrive in the same place."],
+   ["=", "Open source", "Both are free, their code is open on GitHub."]
+  ] },
+  "geo": { "name": "Geochron", "tag": "Sees the day", "items": [
+   ["+", "The whole day at once", "Matters of every project on one axis of time and place."],
+   ["+", "Fewer trips", "Groups matters into stays and routes, counts the travel, the slack and when to leave."],
+   ["+", "More at the same time", "Wickens’ theory tells it what goes together: driving and a podcast, but not driving and a call."],
+   ["-", "Only proposes", "It never creates, closes or starts a matter: the project does that."],
+   ["-", "Urgent things go past it", "An urgent event goes straight to its project and to you; it rearranges the day afterwards."],
+   ["-", "Learns from your corrections", "How you combine activities it learns from the changes you make."]
+  ] },
+  "source": "Both are parts of Fractera, their code is open in the main repository on GitHub."
+ },
+ "faq": {
+  "title": "Questions and answers",
+  "items": [
+   { "q": "What is Geochron?", "a": ["A day planner inside Fractera. It lays out the matters of all your projects in time and place: travel, slack, groups and when to leave. The plan stays a proposal; you decide."] },
+   { "q": "How is it different from a calendar?", "a": ["A calendar keeps the time of your matters. Geochron also sees the place, the road between places and what can be done at once, so it spots a clash in advance."] },
+   { "q": "Does Geochron change my matters by itself?", "a": ["No. It never creates, closes or starts a matter. It proposes a new time and place, and you and the matter’s project decide."] },
+   { "q": "Who works out the plan: an AI model or code?", "a": ["Code. Groups, travel, which activities fit together and every clash are computed by code. A model only turns your words into strict data."] },
+   { "q": "What does it cost and how do I start?", "a": ["Geochron is free and comes with every Fractera node. ", "Install Fractera", " and start planning: Geochron wakes up by itself."] }
+  ]
+ }
+}

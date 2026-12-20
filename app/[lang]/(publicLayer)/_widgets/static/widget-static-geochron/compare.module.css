@@ -1,0 +1,55 @@
+/* «Геохрон и Личный Штаб» and the questions (step 988-fin): the compare section of projects.fractera.ai in the landing's own night —
+   three paper cards of part two fanned on the dotted board, the middle one lifted; the questions in quiet night cards. */
+.sec {
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  --paper: #fffaf0;
+  --ink: #2b0f16;
+  --red: #b3122f;
+  position: relative; scroll-margin-top: 4rem;
+  padding: clamp(64px, 7vw, 104px) clamp(20px, 5vw, 72px);
+  color: #dcd8f3; font-family: "Geologica Variable", system-ui, sans-serif;
+  background: radial-gradient(70% 55% at 50% 100%, rgb(190 30 86 / 0.42), transparent 70%), radial-gradient(1px 1px at 1px 1px, rgb(255 255 255 / 0.12) 1px, transparent 1.4px) 0 0 / 22px 22px, linear-gradient(#1b1150, #120b3a);
+}
+.head { margin: 0 auto; max-width: 70rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(28px, 4.5vw, 72px); align-items: start; }
+.copy { min-width: 0; }
+.kick { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; font-weight: 600; color: #ece9fb; }
+.tile { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: rgb(255 255 255 / 0.12); }
+.tile svg { width: 15px; height: 15px; }
+.h2 { margin: 0; padding: 0; border: 0; font-family: inherit; font-size: clamp(32px, 4vw, 44px); font-weight: 750; line-height: 1.06; letter-spacing: -1.4px; color: #fff; text-wrap: balance; }
+.text { display: grid; gap: 1rem; }
+.lead { margin: 0; font-size: 17px; line-height: 1.62; color: #dcd8f3; text-wrap: pretty; }
+.fan { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; max-width: 70rem; margin: 3.5rem auto 0; align-items: start; }
+.card { padding: 1.5rem; border-radius: 26px; color: var(--ink); background: var(--paper); box-shadow: 0 1.6rem 3.5rem rgb(10 4 40 / 0.45); }
+.card_hq { rotate: -1.2deg; }
+.card_both { margin-top: -0.75rem; }
+.card_geo { rotate: 1.2deg; }
+.tag { margin: 0; font-size: 0.8rem; font-weight: 640; letter-spacing: 0.08em; text-transform: uppercase; color: var(--red); }
+.name { margin: 0.25rem 0 0; font-size: 26px; font-weight: 740; letter-spacing: -0.03em; color: var(--ink); }
+.list { list-style: none; margin: 1rem 0 0; padding: 0; }
+.row { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.85rem 0; border-top: 1px solid rgb(43 15 22 / 0.12); }
+.mark { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; }
+.mark svg { width: 16px; height: 16px; stroke-width: 3; }
+.mark[data-sign="+"] { color: #12804a; background: #d9f5e3; }
+.mark[data-sign="-"] { color: #c01f36; background: #fde0de; }
+.mark[data-sign="="] { color: #6a5570; background: #ebe4ee; }
+.point { display: flex; flex-direction: column; gap: 0.2rem; }
+.point b { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.point span { font-size: 14.8px; line-height: 1.45; color: #5d4048; }
+.source { margin: 2.5rem auto 0; max-width: 70rem; font-size: 13.5px; line-height: 1.5; color: #c9c4e6; text-align: center; }
+
+.faqSec { scroll-margin-top: 4rem; padding: clamp(56px, 6vw, 88px) clamp(20px, 5vw, 72px); background: #0e1121; font-family: "Geologica Variable", system-ui, sans-serif; }
+.faq { max-width: 46rem; margin: 0 auto; }
+.qs { margin: 1.75rem 0 0; display: flex; flex-direction: column; gap: 1rem; }
+.q { padding: 1.25rem; border-radius: 1rem; background: #171a33; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1); }
+.qT { font-size: 16px; font-weight: 640; line-height: 1.4; color: #fff; }
+.qA { margin: 0.5rem 0 0; font-size: 15px; line-height: 1.6; color: #c9c4e6; text-wrap: pretty; }
+.qLink { font-weight: 560; color: #ffd9a4; text-decoration: underline; text-underline-offset: 2px; }
+.qLink:hover { color: #fff; }
+.qLink:focus-visible { outline: 2px solid #ffd9a4; outline-offset: 2px; border-radius: 4px; }
+
+@media (max-width: 1023.98px) {
+  .head { grid-template-columns: minmax(0, 1fr); }
+  .fan { grid-template-columns: minmax(0, 1fr); max-width: 36rem; margin-top: 2rem; }
+  .card_hq, .card_geo { rotate: 0deg; }
+  .card_both { margin-top: 0; }
+}

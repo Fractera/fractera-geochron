@@ -1,0 +1,105 @@
+/* Screen two below 1280 px (round 6; mobile2.ru.html is the spec): one box 80svh high — never above the screen — on the page's own
+   background; the page scrolls past it freely. Rows: the remote with the clock and the pause, the tuner, the carousel, the slides' index. */
+.box {
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  /* L.1: exactly 80 % of the screen's height WITH the buttons row — never sized by its content or by the space left; overflow: clip (not
+     hidden) keeps the box from becoming a scroll container, so the row can stick to the screen's bottom */
+  --out: cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column; height: 80svh; max-width: 640px; margin: 0 auto; overflow: clip;
+  border-radius: 24px; background: rgba(255, 255, 255, 0.045); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  font-family: "Geologica Variable", system-ui, sans-serif; color: #fff;
+}
+
+/* row 1: «« ‹ CLOCK › »» — the clock alone, the buttons as on the desktop remote */
+.remote { flex: none; display: flex; align-items: center; gap: 6px; padding: 10px 12px 4px; }
+.clock { flex: 1; min-width: 0; text-align: center; font-family: "Share Tech Mono", ui-monospace, monospace; font-size: clamp(26px, 8vw, 40px); line-height: 1; letter-spacing: 1px; color: #fff; text-shadow: 0 0 18px rgba(255, 214, 92, 0.4), 0 0 2px rgba(255, 255, 255, 0.6); font-variant-numeric: tabular-nums; }
+.jump, .step { flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; touch-action: manipulation; transition: transform 160ms var(--ease), background-color 160ms; }
+.jump { width: 40px; height: 40px; background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.step { width: 36px; height: 36px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.jump svg { width: 20px; height: 20px; }
+.step svg { width: 18px; height: 18px; }
+.jump:active, .step:active, .tab:active { transform: scale(0.96); }
+.jump:disabled, .step:disabled { opacity: 0.28; cursor: default; transform: none; }
+.jump:focus-visible, .step:focus-visible, .tab:focus-visible { outline: 3px solid #ffd65c; outline-offset: 2px; }
+
+/* row 2: the tuner — screen three's ruler under a fixed needle; no own background, a concave border */
+.dial {
+  position: relative; flex: none; height: 60px; margin: 4px 12px 8px; border-radius: 16px; overflow: hidden; cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  box-shadow: inset 0 3px 9px rgba(0, 0, 0, 0.55), inset 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 -1px 0 rgba(255, 255, 255, 0.16), 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.dial:active { cursor: grabbing; }
+.win { position: absolute; inset: 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.tape { position: absolute; top: 0; bottom: 0; left: 0; will-change: transform; }
+.night { position: absolute; top: 0; bottom: 0; background: rgba(0, 0, 0, 0.18); }
+.hr { position: absolute; bottom: 0; width: 1px; height: 14px; background: rgba(255, 255, 255, 0.6); }
+.q { position: absolute; bottom: 0; width: 1px; height: 7px; background: rgba(255, 255, 255, 0.32); }
+.hl { position: absolute; bottom: 17px; transform: translateX(-50%); white-space: nowrap; font-size: 12.5px; font-weight: 560; color: rgba(255, 255, 255, 0.94); font-variant-numeric: tabular-nums; }
+.dot { position: absolute; top: 9px; width: 7px; height: 7px; margin-left: -3.5px; border-radius: 50%; background: rgba(255, 255, 255, 0.92); }
+.key { top: 8px; width: 9px; height: 9px; margin-left: -4.5px; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2); }
+.past { background: #fcd34d; }
+.needle { position: absolute; left: 50%; top: 0; bottom: 0; z-index: 2; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); pointer-events: none; }
+.needle::before, .needle::after { content: ""; position: absolute; left: 50%; margin-left: -6px; border: 6px solid transparent; }
+.needle::before { top: 0; border-top-color: #fff; }
+.needle::after { bottom: 0; border-bottom-color: #fff; }
+
+/* row 3: the carousel of three slides — it takes the rest of the box */
+.car { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.car > [data-slot="carousel-content"] { flex: 1; min-height: 0; touch-action: pan-y pinch-zoom; }
+.track { height: 100%; margin-left: 0; }
+.slide { height: 100%; min-height: 0; padding: 2px 16px 8px; display: flex; flex-direction: column; container-type: inline-size; }
+.text { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.text::-webkit-scrollbar { display: none; }
+
+.when { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 8px; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.78); white-space: nowrap; min-width: 0; }
+.tm { flex: none; }
+.tm i { font-style: normal; }
+/* a phone: the address takes its own line; its first part shrinks with «…», its last part is never cut */
+.addr { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1 0 100%; }
+.a1 { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.a2 { flex: none; }
+.h3 { margin: 0 0 6px; text-wrap: balance; font-family: "Geist Variable", sans-serif; font-size: 21px; font-weight: 740; line-height: 1.12; letter-spacing: -0.5px; color: #fff; }
+.body { margin: 0 0 8px; font-size: 14px; font-weight: 350; line-height: 1.45; color: #e4e0f8; text-wrap: pretty; }
+.sets { margin-top: auto; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.14); }
+.setsH { margin: 0 0 6px; font-size: 12.5px; font-weight: 640; color: #fff; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { gap: 5px; padding: 3px 9px 3px 8px; font-size: 12px; }
+.tag i { width: 7px; height: 7px; }
+
+/* the phone: YOUR live phone of that minute, on the box's background, no box of its own */
+.phone { flex: 1; min-height: 0; display: grid; place-items: center; user-select: none; -webkit-user-select: none; }
+/* L.3: the desktop phone, scaled whole: the box takes the scaled size, the phone inside keeps its 346×726 and every line of it */
+.phoneBox { position: relative; flex: none; }
+.phoneIn { position: absolute; left: 0; top: 0; width: 346px; height: 726px; transform-origin: 0 0; }
+
+/* the map of the leg, its legs and the next trip */
+.map { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.route { margin: 12px 0 2px; font-size: 18px; font-weight: 700; }
+.times { margin: 0 0 10px; font-size: 13px; color: rgba(255, 255, 255, 0.72); font-variant-numeric: tabular-nums; }
+.leg { margin: 0 0 8px; padding: 10px 12px; border-radius: 14px; background: rgba(255, 255, 255, 0.07); }
+.leg p { margin: 0 0 8px; font-size: 15px; font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { padding: 4px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.12); font-size: 12.5px; }
+/* a moment without a trip: the whole day on the map, Claire's pin at her place, at the trip map's fixed proportion */
+.dayMap { position: relative; flex: none; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+.stay { margin: 12px 0 10px; text-align: center; }
+.stay p { margin: 0 0 6px; font-size: 14px; color: rgba(255, 255, 255, 0.74); }
+.stay strong { font-size: 22px; }
+.next { margin-top: auto; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); font-size: 14px; }
+.next p { margin: 0 0 4px; font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
+.next strong { font-size: 15px; }
+
+/* row 4: the carousel's own index as a segmented control */
+/* L.2: the row sticks 12 px above the screen's bottom while the box's bottom is below it; once the whole box is seen it rides on the
+   box's bottom and leaves with it. It floats up from below when the box first comes into view. */
+.bar { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 3; flex: none; display: flex; align-items: center; gap: 8px; padding: 8px 10px 10px; transition: transform 450ms var(--out), opacity 450ms var(--out); }
+.bar[data-float="wait"] { transform: translateY(calc(100% + 24px)); opacity: 0; }
+.tabs { flex: 1; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(43, 22, 96, 0.82); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); }
+.tab { flex: 1; height: 36px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: rgba(255, 255, 255, 0.8); font: 600 13px "Geologica Variable", sans-serif; cursor: pointer; transition: background-color 160ms, color 160ms, transform 160ms var(--ease); }
+.tab[aria-pressed="true"] { background: #fff; color: #1d1240; }
+/* the pause of the remote row (PauseButton), a little smaller to leave the clock its room */
+.remote .pause { width: 40px; height: 40px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .jump, .step, .tab, .bar { transition: none; }
+}

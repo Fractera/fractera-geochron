@@ -115,6 +115,29 @@
       }
     },
     {
+      "id": "ui-carousel",
+      "kind": "primitive",
+      "path": "components/ui/carousel.tsx",
+      "export": "Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, CarouselApi",
+      "what": {
+        "en": "Slides that turn sideways by a swipe, a drag or an index (embla); its api tells the current slide.",
+        "ru": "Слайды, которые листаются вбок свайпом, перетаскиванием или по индексу (embla); его api говорит текущий слайд."
+      },
+      "how": "import { Carousel } from \"@/components/ui/carousel\" — one owner per kind.",
+      "words": {
+        "en": [
+          "carousel",
+          "slider of slides",
+          "swipe"
+        ],
+        "ru": [
+          "карусель",
+          "слайды",
+          "листать вбок"
+        ]
+      }
+    },
+    {
       "id": "ui-chart",
       "kind": "primitive",
       "path": "components/ui/chart.tsx",
@@ -784,6 +807,52 @@
           "ползунок",
           "слайдер",
           "диапазон"
+        ]
+      }
+    },
+    {
+      "id": "ui-tabs",
+      "kind": "primitive",
+      "path": "components/ui/tabs.tsx",
+      "export": "Tabs, TabsList, TabsTrigger, TabsContent",
+      "what": {
+        "en": "Switchable panels under one row of triggers — one panel shown at a time.",
+        "ru": "Переключаемые панели под одной строкой вкладок — видна одна панель."
+      },
+      "how": "import { Tabs } from \"@/components/ui/tabs\" — one owner per kind.",
+      "words": {
+        "en": [
+          "tabs",
+          "tab bar",
+          "switcher"
+        ],
+        "ru": [
+          "вкладки",
+          "табы",
+          "переключатель"
+        ]
+      }
+    },
+    {
+      "id": "ui-calendar",
+      "kind": "primitive",
+      "path": "components/ui/calendar.tsx",
+      "export": "Calendar",
+      "what": {
+        "en": "A month grid to pick a day or a range (react-day-picker).",
+        "ru": "Сетка месяца, чтобы выбрать день или диапазон (react-day-picker)."
+      },
+      "how": "import { Calendar } from \"@/components/ui/calendar\" — one owner per kind.",
+      "words": {
+        "en": [
+          "calendar",
+          "date picker",
+          "month"
+        ],
+        "ru": [
+          "календарь",
+          "выбор даты",
+          "месяц"
         ]
       }
     }

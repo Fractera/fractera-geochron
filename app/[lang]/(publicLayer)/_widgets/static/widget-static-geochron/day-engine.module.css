@@ -1,0 +1,184 @@
+/* Screen two of the Geochron landing: the engine of one day. Translated from engine.ru.html, whose CSS is the spec (sizes, colours, fonts).
+   Desktop first (≥1280 px: the scroll film). Below it the film turns into stacked manual controls: nothing overlaps, nothing sticks. */
+.root {
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+  font-family: "Geologica Variable", system-ui, sans-serif;
+  color: #e2e8f0;
+  background: #171a5c;
+  -webkit-font-smoothing: antialiased;
+  scroll-margin-top: 4rem;
+}
+.stars { position: relative; }
+.stars::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.75;
+  background-image: radial-gradient(1.6px 1.6px at 8% 14%, #fff, transparent), radial-gradient(1.2px 1.2px at 21% 71%, #fff, transparent), radial-gradient(1.4px 1.4px at 37% 22%, #ffffffcc, transparent), radial-gradient(1px 1px at 52% 84%, #ffffffaa, transparent), radial-gradient(1.5px 1.5px at 66% 9%, #fff, transparent), radial-gradient(1.1px 1.1px at 79% 63%, #ffffffbb, transparent), radial-gradient(1.4px 1.4px at 91% 28%, #fff, transparent), radial-gradient(1px 1px at 12% 47%, #ffffff99, transparent), radial-gradient(1.2px 1.2px at 46% 55%, #ffffff88, transparent);
+}
+
+.intro {
+  position: relative; padding: 112px 120px 84px;
+  background: linear-gradient(#0d1140, rgba(23, 26, 92, 0) 180px), radial-gradient(992px 640px at 72% 50%, rgba(255, 176, 60, 0.36), rgba(0, 0, 0, 0) 70%), linear-gradient(#171a5c, #33207a);
+}
+.kicker { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 15.5px; font-weight: 560; line-height: 23px; color: #dcd8f3; }
+.kicker i { display: grid; place-items: center; width: 32px; height: 32px; flex: none; border-radius: 9px; background: rgba(255, 255, 255, 0.1); font-style: normal; font-size: 16px; }
+.introTitle { position: relative; margin: 18px 0 0; max-width: 920px; text-wrap: balance; font-family: "Geist Variable", sans-serif; font-size: 52px; font-weight: 740; line-height: 1.04; letter-spacing: -2px; color: #fff; }
+.introText { position: relative; margin: 22px 0 0; max-width: 760px; font-size: 18.5px; font-weight: 350; line-height: 29px; color: #dcd8f3; }
+
+/* round 5, B: one screen high on the desktop — the page scrolls through it; the event never follows the scroll */
+.day { position: relative; height: 100vh; min-height: 760px; background: linear-gradient(#33207a, #5f2a82); }
+.stage {
+  position: relative; height: 100%; overflow: hidden;
+  background: radial-gradient(992px 640px at 30% 52%, rgba(255, 96, 160, 0.45), rgba(0, 0, 0, 0) 70%), radial-gradient(700px 520px at 88% 46%, rgba(255, 176, 60, 0.22), rgba(0, 0, 0, 0) 70%);
+}
+.grid { position: relative; display: grid; grid-template-columns: 136px 1fr 360px; gap: 48px; height: 100%; padding: 0 70px; }
+
+/* the scale: five labels, a dash every 30 minutes, a dot per event, one big ball = now */
+.scale { position: relative; cursor: pointer; }
+.scaleIn { position: absolute; left: 0; right: 0; top: max(0px, calc((100vh - 900px) / 2)); }
+.tick { position: absolute; left: 0; width: 12px; height: 1.5px; border-radius: 1px; background: rgba(255, 255, 255, 0.4); }
+.lbl { position: absolute; left: 0; display: flex; align-items: center; gap: 12px; transform: translateY(-50%); font-size: 15px; font-weight: 600; color: rgba(255, 255, 255, 0.82); font-variant-numeric: tabular-nums; }
+.lbl i { display: block; width: 20px; height: 1.5px; border-radius: 1px; background: rgba(255, 255, 255, 0.75); }
+.dot { position: absolute; left: 5px; width: 2px; height: 2px; margin-top: -1px; border-radius: 50%; background: rgba(255, 255, 255, 0.7); transition: background-color 0.25s; }
+.dotLit { background: #ffd65c; }
+.ball { position: absolute; left: -3px; top: 110px; width: 18px; height: 18px; margin-top: -9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 4px #2a1450, 0 0 0 6px #ffd65c, 0 0 26px 9px rgba(255, 214, 92, 0.6); z-index: 2; }
+
+.center { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.bar { display: flex; align-items: center; gap: 10px; }
+.whoBtn {
+  flex: none; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: url(/geochron/claire.jpg) 50% 22% / cover; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18), 0 8px 20px rgba(20, 5, 40, 0.35);
+  transition: transform 160ms var(--ease), box-shadow 160ms;
+}
+.whoBtn:active { transform: scale(0.96); }
+.whoBtn:focus-visible, .switchBtn:focus-visible, .jump:focus-visible, .step:focus-visible { outline: 3px solid #ffd65c; outline-offset: 3px; }
+.stage[data-person="1"] .whoBtn { box-shadow: 0 0 0 3px #fff, 0 0 22px 6px rgba(255, 106, 160, 0.45); }
+.remote { display: inline-flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 32px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.jump, .step { display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; cursor: pointer; transition: transform 160ms var(--ease), background-color 160ms; }
+.jump:active, .step:active { transform: scale(0.96); }
+.jump { width: 52px; height: 52px; background: rgba(255, 255, 255, 0.2); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28); }
+.step { width: 40px; height: 40px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+.jump svg { width: 22px; height: 22px; }
+.step svg { width: 20px; height: 20px; }
+@media (hover: hover) { .jump:hover { background: rgba(255, 255, 255, 0.28); } .step:hover { background: rgba(255, 255, 255, 0.14); } }
+.jump:disabled, .step:disabled { opacity: 0.28; cursor: default; transform: none; }
+.clock { margin: 0 4px; min-width: 5ch; text-align: center; font-family: "Share Tech Mono", ui-monospace, monospace; font-size: 75px; line-height: 0.9; letter-spacing: -2px; color: #fff; text-shadow: 0 0 22px rgba(255, 214, 92, 0.45), 0 0 2px rgba(255, 255, 255, 0.6); }
+.switch { display: inline-flex; padding: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.switchBtn { display: grid; place-items: center; width: 46px; height: 38px; padding: 0; border: 0; border-radius: 99px; background: transparent; color: #ece9ff; font: 600 15px "Geologica Variable", sans-serif; cursor: pointer; transition: background-color 160ms, color 160ms; }
+.switchBtn[aria-pressed="true"] { background: #fff; color: #2a1450; }
+.switchBtn svg { width: 18px; height: 18px; }
+
+.panel { position: relative; height: 560px; margin-top: 22px; }
+.view { position: absolute; inset: 0; transition: opacity 0.35s; }
+.stage[data-view="map"] .text, .stage[data-view="text"] .mapbox { opacity: 0; pointer-events: none; }
+.text .kicker { margin-top: 2px; }
+.h3 { margin: 16px 0 0; max-width: 620px; text-wrap: balance; font-family: "Geist Variable", sans-serif; font-size: 47.5px; font-weight: 740; line-height: 1.04; letter-spacing: -1.8px; color: #fff; }
+.body { margin: 18px 0 0; max-width: 580px; font-size: 17.5px; font-weight: 350; line-height: 28.35px; letter-spacing: -0.05px; color: #dcd8f3; text-wrap: pretty; }
+.sep { height: 1px; max-width: 580px; margin: 26px 0 18px; background: linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0)); }
+.setsH { display: flex; align-items: baseline; gap: 10px; margin: 0; font-family: "Geist Variable", sans-serif; font-size: 16.5px; font-weight: 640; color: #fff; }
+.setsH span { font-family: "Geologica Variable", sans-serif; font-size: 15px; font-weight: 350; color: #cfc9f2; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; max-width: 620px; }
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px 6px 10px; border-radius: 99px; font-size: 14px; font-weight: 500; color: #fff; }
+.tag i { width: 8px; height: 8px; border-radius: 50%; }
+.tag em { font-style: normal; font-weight: 600; opacity: 0.85; }
+.k_place { background: rgba(45, 212, 191, 0.2); box-shadow: inset 0 0 0 1px rgba(94, 234, 212, 0.55); } .k_place i { background: #5eead4; } .k_place em { color: #99f6e4; }
+.k_trip { background: rgba(96, 165, 250, 0.2); box-shadow: inset 0 0 0 1px rgba(147, 197, 253, 0.55); } .k_trip i { background: #93c5fd; } .k_trip em { color: #bfdbfe; }
+.k_chan { background: rgba(251, 191, 36, 0.2); box-shadow: inset 0 0 0 1px rgba(252, 211, 77, 0.6); } .k_chan i { background: #fcd34d; } .k_chan em { color: #fde68a; }
+.k_par { background: rgba(74, 222, 128, 0.2); box-shadow: inset 0 0 0 1px rgba(134, 239, 172, 0.55); } .k_par i { background: #86efac; } .k_par em { color: #bbf7d0; }
+.k_people { background: rgba(244, 114, 182, 0.22); box-shadow: inset 0 0 0 1px rgba(249, 168, 212, 0.6); } .k_people i { background: #f9a8d4; } .k_people em { color: #fbcfe8; }
+.k_matter { background: rgba(167, 139, 250, 0.24); box-shadow: inset 0 0 0 1px rgba(196, 181, 253, 0.6); } .k_matter i { background: #c4b5fd; } .k_matter em { color: #ddd6fe; }
+.k_order { background: rgba(34, 211, 238, 0.2); box-shadow: inset 0 0 0 1px rgba(103, 232, 249, 0.55); } .k_order i { background: #67e8f9; } .k_order em { color: #a5f3fc; }
+.k_conflict { background: rgba(248, 113, 113, 0.22); box-shadow: inset 0 0 0 1px rgba(252, 165, 165, 0.6); } .k_conflict i { background: #fca5a5; } .k_conflict em { color: #fecaca; }
+.k_wick { background: rgba(251, 146, 60, 0.2); box-shadow: inset 0 0 0 1px rgba(253, 186, 116, 0.6); } .k_wick i { background: #fdba74; } .k_wick em { color: #fed7aa; }
+
+/* the map */
+.mapbox { border-radius: 22px; overflow: hidden; box-shadow: 0 30px 70px rgba(20, 5, 40, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+/* two classes: the stylesheet of MapLibre arrives later and its .maplibregl-map { position: relative } must not win (the box fell to height 0) */
+.mapbox .map { position: absolute; inset: 0; background: #e9e4dc; }
+.map :global(.maplibregl-ctrl-attrib) { font-size: 11px; }
+.fitBtn { position: absolute; top: 10px; left: 10px; z-index: 2; height: 34px; padding: 0 14px; border: 0; border-radius: 99px; background: rgba(42, 20, 80, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); color: #fff; font: 600 13px "Geologica Variable", sans-serif; cursor: pointer; transition: background-color 160ms, transform 160ms var(--ease); }
+.fitBtn:hover { background: rgba(70, 34, 128, 0.95); }
+.fitBtn:active { transform: scale(0.97); }
+.fitBtn:focus-visible { outline: 3px solid #ffd65c; outline-offset: 2px; }
+.pin { pointer-events: none; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 5px #2a1450, 0 0 0 7px #ffd65c, 0 0 26px 10px rgba(255, 214, 92, 0.6); }
+/* a place of the day is a button: a hit area of 28 px around a small dot */
+.dotBtn { display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: transparent; cursor: pointer; }
+.dotMark { display: block; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #6d28d9, 0 1px 4px rgba(0, 0, 0, 0.35); transition: transform 160ms var(--ease); }
+.dotBtn:hover .dotMark, .dotBtn:focus-visible .dotMark { transform: scale(1.35); }
+.dotBtn:active .dotMark { transform: scale(1.1); }
+.dotBtn:focus-visible { outline: 3px solid #6d28d9; outline-offset: -2px; }
+.pinPrev { width: 14px; height: 14px; border-radius: 50%; background: #e9e4ff; box-shadow: 0 0 0 4px #2a1450; }
+.lab { pointer-events: none; width: max-content; white-space: nowrap; padding: 5px 10px; border-radius: 9px; background: rgba(42, 20, 80, 0.92); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); font: 600 13px "Geologica Variable", sans-serif; color: #fff; }
+.labLeg { background: #ffd65c; color: #2a1450; }
+.labCall { background: #f9a8d4; color: #3b0a2a; }
+
+/* Claire's portrait card, with its own scroll; any move closes it */
+.person { opacity: 0; pointer-events: none; display: flex; flex-direction: column; border-radius: 22px; background: rgba(20, 10, 48, 0.72); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 30px 70px rgba(20, 5, 40, 0.5); backdrop-filter: blur(8px); }
+.stage[data-person="1"] .person { opacity: 1; pointer-events: auto; }
+.stage[data-person="1"] .text, .stage[data-person="1"] .mapbox { opacity: 0; pointer-events: none; }
+.pHead { display: flex; align-items: center; gap: 16px; padding: 24px 28px 18px; border-bottom: 1px solid rgba(255, 255, 255, 0.12); }
+.pAva { display: block; width: 72px; height: 72px; flex: none; border-radius: 50%; background: url(/geochron/claire.jpg) 50% 20% / cover; box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22); }
+.pName { margin: 0; font-family: "Geist Variable", sans-serif; font-size: 30px; font-weight: 740; letter-spacing: -1px; color: #fff; }
+.pLine { margin: 2px 0 0; font-size: 15px; color: #cfc9f2; }
+.pBody { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 18px 28px 30px; -webkit-mask-image: linear-gradient(#000 85%, transparent); mask-image: linear-gradient(#000 85%, transparent); }
+.pBody h5 { margin: 0; font-family: "Geist Variable", sans-serif; font-size: 16.5px; font-weight: 640; color: #fff; }
+.pBody > div + div h5 { margin-top: 16px; }
+.pBody p { margin: 6px 0 0; font-size: 16.5px; font-weight: 350; line-height: 26px; color: #dcd8f3; }
+.pBody .pNote { margin-top: 18px; font-size: 13.5px; color: #a9a4cf; }
+
+/* the phone: its frame, tilt and glare (round 2); its screen plays the scenes (phone.module.css, round 3) */
+.place3d { position: relative; align-self: center; perspective: 1650px; }
+.tilt { transform-style: preserve-3d; transform: rotateY(calc(-14deg + var(--mx, 0) * 7deg)) rotateX(calc(5deg + var(--my, 0) * -5deg)) rotateZ(1deg); transition: transform 0.35s var(--ease); }
+.glare { position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(115deg, transparent 28%, rgba(255, 255, 255, 0.16) 44%, transparent 58%); transform: translateX(calc(var(--mx, 0) * 24%)); transition: transform 0.35s var(--ease); }
+.metal { width: 340px; height: 720px; border-radius: 55px; padding: 3px; background: linear-gradient(125deg, #6d7285 0%, #e9ebf4 28%, #8b90a4 52%, #f4f5fa 78%, #9aa0b4 100%); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), 2px 2px 0 #5a6075, 4px 4px 0 #4b5064, 6px 6px 0 #3f4457, 8px 8px 0 #343849, 0 38px 64px rgba(0, 0, 0, 0.5), 0 10px 22px rgba(0, 0, 0, 0.35); }
+.bezel { height: 100%; border-radius: 52px; padding: 9px; background: #07070c; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.14); }
+/* the glass is cut by its own radius AFTER the tuner's scale: the header's blur must not square the top-left corner over the bezel */
+.screen { position: relative; height: 100%; border-radius: 43px; overflow: hidden; clip-path: inset(0 round 43px); isolation: isolate; background: #d3e6ae; }
+.screen::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(115deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 32%); }
+.island { position: absolute; top: 11px; left: 50%; width: 104px; height: 31px; margin-left: -52px; border-radius: 20px; background: #000; z-index: 3; }
+.tail { height: 24vh; background: linear-gradient(#5f2a82, #2b1660); }
+
+/* 1280–1439: the same film, a little tighter */
+@media (max-width: 1439px) {
+  .grid { grid-template-columns: 120px 1fr 320px; gap: 28px; padding: 0 40px; }
+  .clock { font-size: 60px; }
+  .place3d { zoom: 0.9; }
+  .h3 { font-size: 42px; }
+}
+
+/* screen two below 1280 px is the tuner (round 6, day-tuner.module.css), and only it: the desktop stage steps aside */
+.m2 { display: none; }
+@media (max-width: 1279px) {
+  .intro { padding: 72px 28px 40px; }
+  .introTitle { font-size: 38px; letter-spacing: -1.4px; }
+  .introText { font-size: 17px; line-height: 27px; }
+  .m2 {
+    display: block; padding: 8px 16px 40px;
+    background: radial-gradient(120% 60% at 50% 0%, rgba(255, 96, 160, 0.28), rgba(0, 0, 0, 0) 70%), linear-gradient(#33207a, #5f2a82);
+  }
+  .day { display: none; }
+  .tail { height: 12vh; }
+}
+@media (max-width: 600px) {
+  .intro { padding: 56px 16px 28px; }
+  .introTitle { font-size: 30px; letter-spacing: -1px; }
+  .introText { font-size: 16px; line-height: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .view, .dot, .tilt, .glare { transition: none; }
+}
+
+/* round 5, D: «🕘 06:20 · четверг, 17 декабря │ 📍 <address>» on one line — the time and the address's last part never cut, its first part
+   shrinks with «…» when the line is short (desktop and the stacked layout alike) */
+.when { min-width: 0; max-width: 100%; }
+.whenTime { flex: none; white-space: nowrap; }
+.whenSep { align-self: center; height: 18px !important; background: rgba(255, 255, 255, 0.32); }
+.addr { display: flex; align-items: center; min-width: 0; flex: 0 1 auto; white-space: nowrap; }
+.addrPin { flex: none; margin-right: 8px; font-size: 15px; line-height: 1; }
+.addrHead { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.addrTail { flex: none; white-space: nowrap; }
+.addrHead:not(:empty) + .addrTail { margin-left: 0.3em; }
+/* a phone (≤ 600 px): the time, the rule and the address cannot share one line with the date — the date is the same all day and
+   stands in the intro, so it steps aside and the address keeps its last part whole */
+@media (max-width: 600px) { .whenDate { display: none; } .addrHead { display: none; } .addrHead + .addrTail { margin-left: 0; } }
+
+/* H: Claire's avatar leads the line on screen three, in the place of screen two's emoji tile */
+.whenAva { display: block; width: 32px; height: 32px; flex: none; border-radius: 50%; background: url(/geochron/claire.jpg) 50% 22% / cover; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22); }
